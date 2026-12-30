@@ -854,7 +854,7 @@
       // ---------- API Calls (text/plain avoids CORS preflight on Apps Script!) ----------
       async function apiPost(payload) {
         const url = state.apiUrl;
-        if (!url) throw new Error('尚未填写 Apps Script 接口网址');
+        if (!url) throw new Error('https://script.google.com/macros/s/AKfycbwwuXz_UsZrgH5E-tTGM8Ayle6XpWk_y0601aVl3BeG7O0bv3qp0l3dTg2490LNPKrq/exec');
         const res = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
