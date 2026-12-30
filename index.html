@@ -2,43 +2,27 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#1F1B16" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="厅房图库" />
-  <meta name="referrer" content="no-referrer" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>富贵山庄 · 厅房图库</title>
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  <link rel="icon" type="image/png" href="./icon-192.png" />
-  <script src="./config.js"></script>
   <style>
     :root {
-      --bg: #F7F4EE;
-      --surface: #FFFFFF;
-      --surface-soft: #EFEAE0;
-      --ink: #1F1B16;
-      --ink-secondary: #5A5147;
-      --ink-muted: #84786A;
-      --gold: #A8844D;
-      --gold-deep: #856534;
-      --gold-soft: #F3ECE0;
-      --gold-border: #DFCFAE;
-      --border: #E5DDD0;
-      --danger: #B93E37;
-      --danger-soft: #FCECEB;
-      --pdf-red: #C23B2B;
-      --pdf-soft: #FBECE9;
-      --success: #2F7D4A;
-      --success-soft: #E9F4ED;
-      --shadow-sm: 0 2px 10px rgba(31, 27, 22, 0.06);
-      --shadow-md: 0 10px 30px rgba(31, 27, 22, 0.12);
-      --radius-lg: 18px;
-      --radius-md: 13px;
-      --radius-sm: 9px;
-      --safe-top: env(safe-area-inset-top, 0px);
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-2: #fbfaf7;
+      --ink: #1f2321;
+      --muted: #666d68;
+      --line: #e4dfd5;
+      --accent: #1d4d3e;
+      --accent-ink: #ffffff;
+      --accent-soft: #e8f0ed;
+      --gold: #a67c37;
+      --gold-soft: #f7f1e5;
+      --danger: #b83b3b;
+      --danger-soft: #fbecec;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 6px 24px rgba(24, 32, 28, 0.06);
+      --shadow-lg: 0 18px 48px rgba(15, 22, 18, 0.24);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -48,3476 +32,1466 @@
       padding: 0;
       background: var(--bg);
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
       font-size: 15px;
       line-height: 1.5;
-      min-height: 100%;
-      overscroll-behavior-y: contain;
-    }
-
-    button, input, textarea {
-      font-family: inherit;
-      font-size: inherit;
-    }
-
-    button {
-      cursor: pointer;
-      border: none;
-      background: none;
-      color: inherit;
-    }
-
-    button:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
+      min-height: 100vh;
     }
 
     .hidden { display: none !important; }
 
-    /* ========== 通用微动效 ========== */
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes shimmer {
-      0% { background-position: -400px 0; }
-      100% { background-position: 400px 0; }
-    }
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-    .spin { animation: spin 0.9s linear infinite; display: inline-block; }
-
-    /* ========== 登录页 / 未配置页 ========== */
-    .auth-screen {
+    /* 登录页 */
+    .auth-wrap {
       min-height: 100vh;
-      min-height: 100dvh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: calc(24px + var(--safe-top)) 20px calc(24px + var(--safe-bottom));
-      background:
-        radial-gradient(circle at 20% 15%, rgba(168,132,77,0.12), transparent 45%),
-        radial-gradient(circle at 80% 85%, rgba(31,27,22,0.06), transparent 45%),
-        var(--bg);
+      padding: 20px;
+      background: radial-gradient(circle at top right, #e5efe9 0%, var(--bg) 55%);
     }
 
     .auth-card {
       width: 100%;
-      max-width: 390px;
+      max-width: 400px;
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 36px 26px 28px;
-      box-shadow: var(--shadow-md);
-      text-align: center;
-      animation: fadeIn 0.35s ease;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
     }
 
-    .brand-mark {
-      width: 66px;
-      height: 66px;
-      margin: 0 auto 16px;
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 6px 18px rgba(31,27,22,0.18);
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
     }
-    .brand-mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .auth-title {
-      font-size: 21px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
       margin: 0 0 6px;
-      color: var(--ink);
-    }
-    .auth-sub {
-      font-size: 13px;
-      color: var(--ink-muted);
-      margin: 0 0 26px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
     }
 
-    .pwd-wrap {
-      position: relative;
-      margin-bottom: 14px;
+    .auth-sub {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 13px;
     }
-    .pwd-input {
-      width: 100%;
-      height: 48px;
-      padding: 0 46px 0 16px;
-      border-radius: var(--radius-md);
-      border: 1.5px solid var(--border);
-      background: #FAF8F4;
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
       color: var(--ink);
-      font-size: 16px;
+    }
+
+    .input, .textarea, .select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 15px;
       outline: none;
-      transition: border-color 0.2s, background 0.2s;
+      transition: border-color 0.15s, background 0.15s;
     }
-    .pwd-input:focus {
-      border-color: var(--gold);
-      background: #FFFFFF;
+
+    .input:focus, .textarea:focus, .select:focus {
+      border-color: var(--accent);
+      background: var(--surface);
     }
-    .pwd-eye {
-      position: absolute;
-      right: 6px;
-      top: 6px;
-      width: 36px;
-      height: 36px;
-      display: grid;
-      place-items: center;
-      border-radius: 8px;
-      color: var(--ink-muted);
+
+    .textarea {
+      min-height: 78px;
+      resize: vertical;
+      font-family: inherit;
     }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.06s, opacity 0.15s, background 0.15s;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .btn-primary {
-      width: 100%;
-      height: 48px;
-      border-radius: var(--radius-md);
-      background: linear-gradient(135deg, #B59056 0%, #8E6C39 100%);
-      color: #FFFFFF;
-      font-weight: 600;
-      font-size: 15px;
-      letter-spacing: 0.4px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      box-shadow: 0 4px 14px rgba(142, 108, 57, 0.28);
-      transition: transform 0.1s, opacity 0.2s;
-    }
-    .btn-primary:active { transform: scale(0.985); }
-
-    .btn-dark {
-      height: 44px;
-      padding: 0 16px;
-      border-radius: var(--radius-md);
-      background: var(--ink);
-      color: #FFFFFF;
-      font-weight: 600;
-      font-size: 14px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      background: var(--accent);
+      color: var(--accent-ink);
     }
 
-    .btn-outline {
-      height: 44px;
-      padding: 0 16px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
+    .btn-secondary {
       background: var(--surface);
       color: var(--ink);
-      font-weight: 500;
-      font-size: 14px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      border-color: var(--line);
     }
 
-    .btn-gold-soft {
-      height: 44px;
-      padding: 0 16px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--gold-border);
+    .btn-soft {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .btn-gold {
       background: var(--gold-soft);
-      color: var(--gold-deep);
-      font-weight: 600;
-      font-size: 14px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      color: var(--gold);
+      border-color: #e6d5b5;
     }
 
-    .btn-danger-soft {
-      height: 42px;
-      padding: 0 14px;
-      border-radius: var(--radius-md);
-      border: 1px solid #F1C9C6;
+    .btn-danger {
       background: var(--danger-soft);
       color: var(--danger);
-      font-weight: 600;
-      font-size: 14px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      border-color: #f0c9c9;
     }
 
-    .auth-error {
+    .btn-sm { padding: 7px 11px; font-size: 13px; border-radius: 8px; }
+    .btn-block { width: 100%; padding: 13px 16px; font-size: 15px; }
+
+    .err-box {
       margin-top: 12px;
-      font-size: 13px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--danger-soft);
       color: var(--danger);
-      min-height: 20px;
-    }
-    .auth-hint {
-      margin-top: 16px;
-      font-size: 12px;
-      color: var(--ink-muted);
-      line-height: 1.6;
+      font-size: 13px;
+      border: 1px solid #f2cccc;
     }
 
-    /* ========== 顶部导航 ========== */
-    .app-header {
+    .warn-box {
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--gold-soft);
+      color: #7c581d;
+      font-size: 13px;
+      border: 1px solid #ebd7b0;
+    }
+
+    /* 顶部栏 */
+    .topbar {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(247, 244, 238, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding-top: var(--safe-top);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
     }
 
-    .header-inner {
+    .topbar-inner {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 12px 16px 10px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .brand-row {
+    .topbar-left {
       display: flex;
       align-items: center;
       gap: 10px;
       min-width: 0;
     }
-    .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      overflow: hidden;
-      flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(31,27,22,0.16);
-    }
-    .brand-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .brand-text { min-width: 0; }
-    .brand-title-line {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .brand-title {
-      font-size: 16px;
+
+    .topbar-title {
+      margin: 0;
+      font-size: 17px;
       font-weight: 700;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      letter-spacing: 0.2px;
     }
-    .role-badge {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 1px 7px;
-      border-radius: 99px;
-      background: var(--gold-soft);
-      color: var(--gold-deep);
-      border: 1px solid var(--gold-border);
-      flex-shrink: 0;
-    }
-    .brand-meta {
+
+    .role-pill {
       font-size: 12px;
-      color: var(--ink-muted);
-      margin-top: 1px;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-    .btn-add-pill {
-      height: 36px;
-      padding: 0 13px;
-      border-radius: 99px;
-      background: var(--ink);
-      color: #FFFFFF;
-      font-size: 13px;
       font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      box-shadow: var(--shadow-sm);
-    }
-    .icon-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 99px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      display: grid;
-      place-items: center;
-      color: var(--ink-secondary);
-      flex-shrink: 0;
-    }
-    .icon-btn:active { background: var(--surface-soft); }
-
-    /* ========== 搜索与筛选栏 ========== */
-    .filter-bar {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 16px 11px;
-    }
-    .search-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      margin-bottom: 9px;
-    }
-    .search-box {
-      position: relative;
-      flex: 1;
-      min-width: 0;
-    }
-    .search-box svg {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--ink-muted);
-      pointer-events: none;
-    }
-    .search-input {
-      width: 100%;
-      height: 40px;
-      padding: 0 34px 0 36px;
-      border-radius: 99px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font-size: 14px;
-      color: var(--ink);
-      outline: none;
-    }
-    .search-input:focus { border-color: var(--gold); }
-    .search-clear {
-      position: absolute;
-      right: 8px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 24px;
-      height: 24px;
-      border-radius: 99px;
-      background: var(--surface-soft);
-      color: var(--ink-muted);
-      display: grid;
-      place-items: center;
-      font-size: 14px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
     }
 
-    .fav-toggle {
-      height: 40px;
-      padding: 0 12px;
-      border-radius: 99px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink-secondary);
-      font-size: 13px;
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-    .fav-toggle.active {
+    .role-pill.viewer {
       background: var(--gold-soft);
-      border-color: var(--gold);
-      color: var(--gold-deep);
-      font-weight: 600;
+      color: var(--gold);
     }
 
-    .zone-chips {
+    .topbar-actions {
       display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding-bottom: 2px;
-    }
-    .zone-chips::-webkit-scrollbar { display: none; }
-    .chip {
-      height: 31px;
-      padding: 0 12px;
-      border-radius: 99px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink-secondary);
-      font-size: 13px;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: all 0.15s;
-    }
-    .chip.active {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: #FFFFFF;
-      font-weight: 600;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    /* ========== 主内容网格 ========== */
-    .main-wrap {
+    /* 主容器 */
+    .container {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 16px 16px calc(36px + var(--safe-bottom));
+      padding: 16px;
     }
 
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .search-box { flex: 1; min-width: 200px; }
+
+    .zone-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .zone-pills::-webkit-scrollbar { display: none; }
+
+    .zone-pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .zone-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* 房间卡片网格 */
     .room-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 15px;
-    }
-    @media (min-width: 600px) {
-      .room-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    }
-    @media (min-width: 940px) {
-      .room-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
     }
 
     .room-card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
       overflow: hidden;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       cursor: pointer;
-      transition: transform 0.12s, box-shadow 0.2s;
-      animation: fadeIn 0.25s ease;
+      transition: transform 0.12s, border-color 0.15s;
     }
-    .room-card:active { transform: scale(0.99); }
 
-    .card-media {
+    .room-card:hover { transform: translateY(-2px); border-color: #c8d6d0; }
+
+    .room-cover {
       position: relative;
+      width: 100%;
       aspect-ratio: 16 / 10;
-      background: var(--surface-soft);
+      background: #ece8df;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 13px;
       overflow: hidden;
     }
-    .card-media img {
+
+    .room-cover img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: opacity 0.25s;
-    }
-    .media-placeholder {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      color: var(--ink-muted);
-      font-size: 12px;
-      background: linear-gradient(90deg, #EFEAE0 25%, #F6F2EA 50%, #EFEAE0 75%);
-      background-size: 800px 100%;
-      animation: shimmer 1.6s infinite linear;
-    }
-    .media-placeholder.static {
-      animation: none;
-      background: var(--surface-soft);
     }
 
-    .card-badges {
-      position: absolute;
-      left: 10px;
-      bottom: 10px;
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .badge-pill {
-      padding: 3px 8px;
-      border-radius: 99px;
-      background: rgba(31, 27, 22, 0.72);
-      backdrop-filter: blur(6px);
-      color: #FFFFFF;
-      font-size: 11px;
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .badge-pill.pdf { background: rgba(162, 46, 36, 0.88); }
-
-    .card-fav-btn {
+    .room-zone-badge {
       position: absolute;
       top: 10px;
-      right: 10px;
-      width: 34px;
-      height: 34px;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(6px);
-      display: grid;
-      place-items: center;
-      color: var(--ink-muted);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      left: 10px;
+      background: rgba(25, 32, 28, 0.72);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
     }
-    .card-fav-btn.faved { color: #C9912E; }
 
-    .card-body {
-      padding: 13px 14px 14px;
-      flex: 1;
+    .room-body {
+      padding: 13px 14px;
       display: flex;
       flex-direction: column;
       gap: 6px;
+      flex: 1;
     }
-    .card-top-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .card-title {
+
+    .room-name {
+      margin: 0;
       font-size: 16px;
       font-weight: 700;
+    }
+
+    .room-desc {
       margin: 0;
-      line-height: 1.35;
-      color: var(--ink);
-    }
-    .zone-tag {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: var(--gold-soft);
-      color: var(--gold-deep);
-      font-size: 11px;
-      font-weight: 600;
-      align-self: flex-start;
-      max-width: 100%;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .card-desc {
+      color: var(--muted);
       font-size: 13px;
-      color: var(--ink-secondary);
-      margin: 0;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    .card-footer-admin {
-      display: flex;
-      justify-content: flex-end;
-      gap: 6px;
-      margin-top: 6px;
+
+    .room-meta {
+      margin-top: auto;
       padding-top: 8px;
-      border-top: 1px dashed var(--border);
-    }
-    .mini-btn {
-      height: 28px;
-      padding: 0 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #FAF8F4;
-      font-size: 12px;
-      color: var(--ink-secondary);
-      font-weight: 500;
-    }
-    .mini-btn.danger {
-      color: var(--danger);
-      border-color: #EFC7C4;
-      background: var(--danger-soft);
-    }
-
-    /* 空状态与骨架 */
-    .empty-card {
-      max-width: 460px;
-      margin: 28px auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 36px 24px;
-      text-align: center;
-      box-shadow: var(--shadow-sm);
-    }
-    .empty-icon {
-      width: 60px;
-      height: 60px;
-      margin: 0 auto 14px;
-      border-radius: 16px;
-      background: var(--gold-soft);
-      border: 1px solid var(--gold-border);
-      display: grid;
-      place-items: center;
-      color: var(--gold-deep);
-    }
-    .empty-card h3 { margin: 0 0 8px; font-size: 18px; }
-    .empty-card p { margin: 0 0 22px; color: var(--ink-muted); font-size: 13.5px; line-height: 1.65; }
-
-    .skeleton-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-    }
-    .skel-img {
-      aspect-ratio: 16 / 10;
-      background: linear-gradient(90deg, #EFEAE0 25%, #F6F2EA 50%, #EFEAE0 75%);
-      background-size: 800px 100%;
-      animation: shimmer 1.4s infinite linear;
-    }
-    .skel-lines { padding: 14px; display: flex; flex-direction: column; gap: 9px; }
-    .skel-line {
-      height: 14px;
-      border-radius: 6px;
-      background: linear-gradient(90deg, #EFEAE0 25%, #F6F2EA 50%, #EFEAE0 75%);
-      background-size: 800px 100%;
-      animation: shimmer 1.4s infinite linear;
-    }
-
-    /* ========== 弹窗 / 底部抽屉通用 ========== */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(24, 20, 16, 0.56);
-      backdrop-filter: blur(4px);
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 0;
-    }
-    @media (min-width: 680px) {
-      .modal-backdrop { align-items: center; padding: 20px; }
-    }
-
-    .modal-sheet {
-      width: 100%;
-      max-width: 660px;
-      max-height: 94vh;
-      max-height: 94dvh;
-      background: var(--bg);
-      border-radius: 22px 22px 0 0;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      box-shadow: 0 -8px 40px rgba(0,0,0,0.22);
-      animation: fadeIn 0.2s ease;
-    }
-    @media (min-width: 680px) {
-      .modal-sheet { border-radius: 22px; max-height: 90vh; }
-    }
-
-    .modal-sheet.fullscreen {
-      max-width: 100%;
-      height: 100vh;
-      height: 100dvh;
-      max-height: 100dvh;
-      border-radius: 0;
-    }
-
-    .modal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: calc(13px + var(--safe-top)) 16px 12px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      flex-shrink: 0;
-    }
-    @media (min-width: 680px) {
-      .modal-sheet:not(.fullscreen) .modal-header { padding-top: 15px; }
-    }
-    .modal-title {
-      font-size: 16.5px;
-      font-weight: 700;
-      margin: 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .modal-close {
-      width: 34px;
-      height: 34px;
-      border-radius: 99px;
-      background: var(--surface-soft);
-      display: grid;
-      place-items: center;
-      color: var(--ink);
-      flex-shrink: 0;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px dashed var(--line);
     }
 
-    .modal-body {
-      flex: 1;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
+    /* 房间详情页 */
+    .detail-head {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
       padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
     }
-    .modal-body.no-pad { padding: 0; }
 
-    .modal-footer {
-      padding: 12px 16px calc(12px + var(--safe-bottom));
+    .detail-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .detail-title { margin: 0; font-size: 20px; font-weight: 700; }
+    .detail-sub { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .detail-note {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--ink);
+      white-space: pre-wrap;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
       background: var(--surface);
-      border-top: 1px solid var(--border);
-      display: flex;
-      gap: 10px;
-      flex-shrink: 0;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
     }
 
-    /* ========== 房间详情页 ========== */
-    .carousel-wrap {
-      position: relative;
-      background: #1A1713;
-      aspect-ratio: 4 / 3;
-      max-height: 460px;
-      width: 100%;
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
     }
-    .carousel-track {
-      display: flex;
-      width: 100%;
-      height: 100%;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
-    }
-    .carousel-track::-webkit-scrollbar { display: none; }
-    .carousel-slide {
-      flex: 0 0 100%;
-      width: 100%;
-      height: 100%;
-      scroll-snap-align: center;
-      position: relative;
+
+    .media-grid {
       display: grid;
-      place-items: center;
-      cursor: zoom-in;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 12px;
     }
-    .carousel-slide img {
+
+    .media-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .media-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #efece4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .media-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-    .slide-sub-tag {
-      position: absolute;
-      left: 12px;
-      top: 12px;
-      padding: 3px 9px;
-      border-radius: 99px;
-      background: rgba(0, 0, 0, 0.56);
-      color: #FFFFFF;
-      font-size: 11px;
-      max-width: 72%;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .carousel-counter {
-      position: absolute;
-      right: 12px;
-      bottom: 12px;
-      padding: 3px 10px;
-      border-radius: 99px;
-      background: rgba(0, 0, 0, 0.62);
-      color: #FFFFFF;
-      font-size: 12px;
-      font-weight: 500;
-    }
-    .carousel-zoom-hint {
-      position: absolute;
-      left: 12px;
-      bottom: 12px;
-      padding: 3px 9px;
-      border-radius: 99px;
-      background: rgba(0, 0, 0, 0.52);
-      color: #F4ECE0;
-      font-size: 11px;
-    }
-    .carousel-nav {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 36px;
-      height: 36px;
-      border-radius: 99px;
-      background: rgba(0, 0, 0, 0.45);
-      color: #FFFFFF;
-      display: none;
-      place-items: center;
-    }
-    @media (hover: hover) and (pointer: fine) {
-      .carousel-nav { display: grid; }
-    }
-    .carousel-nav.prev { left: 10px; }
-    .carousel-nav.next { right: 10px; }
 
-    .detail-section {
-      padding: 16px;
-      background: var(--surface);
-      margin-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-    .detail-title-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .detail-title {
-      font-size: 20px;
+    .cover-tag {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
       font-weight: 700;
-      margin: 0;
-      line-height: 1.3;
-    }
-    .detail-meta-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
-    }
-    .sync-status-line {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 12px;
-      padding: 8px 11px;
-      border-radius: 10px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      font-size: 12px;
-      color: var(--ink-muted);
-    }
-    .sync-link-btn {
-      color: var(--gold-deep);
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      white-space: nowrap;
+      padding: 2px 7px;
+      border-radius: 999px;
     }
 
-    .info-block-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ink-muted);
-      letter-spacing: 0.4px;
-      margin: 0 0 8px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .info-block-text {
-      font-size: 14.5px;
-      color: var(--ink);
-      white-space: pre-wrap;
-      line-height: 1.7;
-      margin: 0;
-    }
-
-    /* PDF 列表项 */
-    .pdf-list { display: flex; flex-direction: column; gap: 9px; }
-    .pdf-item {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      padding: 11px 12px;
-      border-radius: 12px;
-      background: #FAF8F4;
-      border: 1px solid var(--border);
-      cursor: pointer;
-    }
-    .pdf-item:active { background: var(--surface-soft); }
-    .pdf-icon-box {
-      width: 38px;
-      height: 44px;
-      border-radius: 8px;
-      background: var(--pdf-soft);
-      border: 1px solid #EDC9C3;
-      color: var(--pdf-red);
-      display: grid;
-      place-items: center;
-      font-size: 11px;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-    .pdf-info { flex: 1; min-width: 0; }
-    .pdf-name {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--ink);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .pdf-sub {
-      font-size: 11.5px;
-      color: var(--ink-muted);
-      margin-top: 2px;
-    }
-    .pdf-open-pill {
-      padding: 5px 10px;
-      border-radius: 99px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-secondary);
-      flex-shrink: 0;
-    }
-
-    /* 缩略图横向条 */
-    .thumb-strip {
-      display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      padding: 10px 16px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      scrollbar-width: none;
-    }
-    .thumb-strip::-webkit-scrollbar { display: none; }
-    .thumb-item {
-      width: 56px;
-      height: 56px;
-      border-radius: 8px;
-      overflow: hidden;
-      flex-shrink: 0;
-      border: 2px solid transparent;
-      background: var(--surface-soft);
-      position: relative;
-    }
-    .thumb-item.active { border-color: var(--gold); }
-    .thumb-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-    /* ========== 管理员表单 ========== */
-    .form-group { margin-bottom: 15px; }
-    .form-label {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--ink);
-      margin-bottom: 6px;
-    }
-    .form-label span.opt { font-weight: 400; color: var(--ink-muted); font-size: 12px; }
-    .form-input, .form-textarea {
-      width: 100%;
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-md);
-      background: var(--surface);
-      color: var(--ink);
-      padding: 11px 13px;
-      font-size: 15px;
-      outline: none;
-    }
-    .form-input:focus, .form-textarea:focus { border-color: var(--gold); }
-    .form-textarea { min-height: 88px; resize: vertical; line-height: 1.55; }
-
-    .upload-drop {
-      border: 2px dashed var(--gold-border);
-      border-radius: var(--radius-md);
-      background: #FCF9F2;
-      padding: 18px 14px;
-      text-align: center;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-    .upload-drop:active { background: var(--gold-soft); }
-    .upload-drop .u-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
-    .upload-drop .u-sub { font-size: 12px; color: var(--ink-muted); }
-
-    /* 紧跟上传虚线框的 Google Drive 连接按钮 */
-    .drive-connect-btn {
-      width: 100%;
-      margin-top: 10px;
-      min-height: 44px;
-      padding: 9px 14px;
-      border-radius: var(--radius-md);
-      border: 1.5px solid var(--gold-border);
-      background: var(--gold-soft);
-      color: var(--gold-deep);
-      font-size: 14px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-    .drive-panel {
-      margin-top: 10px;
-      padding: 13px;
-      border-radius: var(--radius-md);
-      background: var(--surface);
-      border: 1px solid var(--gold-border);
-      animation: fadeIn 0.2s ease;
-    }
-    .checkbox-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      color: var(--ink-secondary);
-      margin: 10px 0 12px;
-    }
-    .checkbox-row input { width: 17px; height: 17px; accent-color: var(--gold-deep); }
-
-    .drive-result-box {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: var(--success-soft);
-      border: 1px solid #C5E2CF;
-      font-size: 12.5px;
-      color: #205B35;
-    }
-    .drive-result-box.err {
-      background: var(--danger-soft);
-      border-color: #F0C6C3;
-      color: var(--danger);
-    }
-
-    .pending-grid, .existing-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 10px;
-    }
-    @media (min-width: 520px) {
-      .pending-grid, .existing-grid { grid-template-columns: repeat(4, 1fr); }
-    }
-    .media-tile {
-      position: relative;
-      aspect-ratio: 1 / 1;
-      border-radius: 10px;
-      overflow: hidden;
-      background: var(--surface-soft);
-      border: 1.5px solid var(--border);
-    }
-    .media-tile.cover { border-color: var(--gold); border-width: 2.5px; }
-    .media-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .media-tile .tile-pdf {
-      width: 100%;
-      height: 100%;
+    .media-info {
+      padding: 9px 10px;
       display: flex;
       flex-direction: column;
+      gap: 6px;
+    }
+
+    .media-name {
+      font-size: 12px;
+      font-weight: 600;
+      word-break: break-all;
+      line-height: 1.35;
+    }
+
+    .media-path {
+      font-size: 11px;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .media-actions {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .pdf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pdf-row {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pdf-badge {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 6px;
-      text-align: center;
-      background: var(--pdf-soft);
-      color: var(--pdf-red);
-      font-size: 10.5px;
-      font-weight: 600;
-      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-size: 12px;
+      font-weight: 700;
     }
-    .tile-cover-tag {
-      position: absolute;
-      left: 4px;
-      top: 4px;
-      padding: 1px 6px;
-      border-radius: 5px;
-      background: var(--gold-deep);
-      color: #FFFFFF;
-      font-size: 10px;
-      font-weight: 600;
-    }
-    .tile-actions {
-      position: absolute;
-      right: 4px;
-      bottom: 4px;
-      left: 4px;
-      display: flex;
-      justify-content: space-between;
-      gap: 4px;
-    }
-    .tile-btn {
-      padding: 2px 6px;
-      border-radius: 5px;
-      background: rgba(24, 20, 16, 0.72);
-      color: #FFFFFF;
-      font-size: 10px;
-      font-weight: 500;
-    }
-    .tile-btn.del { background: rgba(185, 62, 55, 0.88); }
 
-    /* ========== 全屏图片灯箱 ========== */
+    /* 弹窗与灯箱 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(12, 18, 15, 0.56);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title { margin: 0; font-size: 18px; font-weight: 700; }
+
+    .form-group { margin-bottom: 13px; }
+
+    .preview-box {
+      margin-top: 10px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+    }
+
     .lightbox {
       position: fixed;
       inset: 0;
-      z-index: 90;
-      background: #0B0A08;
+      z-index: 80;
+      background: rgba(10, 13, 12, 0.94);
       display: flex;
       flex-direction: column;
-      color: #FFFFFF;
-      touch-action: none;
+      color: #fff;
     }
-    .lb-top {
+
+    .lightbox-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: calc(12px + var(--safe-top)) 14px 10px;
-      background: linear-gradient(180deg, rgba(0,0,0,0.75), transparent);
-      z-index: 2;
+      padding: 12px 16px;
+      gap: 10px;
     }
-    .lb-info { min-width: 0; flex: 1; padding-right: 10px; }
-    .lb-count { font-size: 14px; font-weight: 600; }
-    .lb-name {
-      font-size: 12px;
-      color: rgba(255,255,255,0.72);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .lb-btn {
-      height: 36px;
-      padding: 0 12px;
-      border-radius: 99px;
-      background: rgba(255,255,255,0.16);
-      color: #FFFFFF;
-      font-size: 13px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      margin-left: 6px;
-    }
-    .lb-stage {
+
+    .lightbox-body {
       flex: 1;
-      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 10px 16px 20px;
+      position: relative;
       overflow: hidden;
-      touch-action: none;
     }
-    .lb-stage img {
+
+    .lightbox-body img {
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
-      user-select: none;
-      -webkit-user-drag: none;
-      transform-origin: center center;
-      will-change: transform;
+      border-radius: 8px;
     }
-    .lb-nav {
-      position: absolute;
+
+    .nav-arrow {
+      position: fixed;
       top: 50%;
       transform: translateY(-50%);
       width: 42px;
       height: 42px;
-      border-radius: 99px;
-      background: rgba(255,255,255,0.15);
-      color: #FFFFFF;
-      display: grid;
-      place-items: center;
-      z-index: 2;
-    }
-    .lb-nav.prev { left: 10px; }
-    .lb-nav.next { right: 10px; }
-    .lb-bottom {
-      padding: 10px 14px calc(12px + var(--safe-bottom));
-      text-align: center;
-      font-size: 12px;
-      color: rgba(255,255,255,0.65);
-    }
-
-    /* ========== 全屏 PDF 预览器 ========== */
-    .pdf-viewer-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 95;
-      background: #23201C;
-      display: flex;
-      flex-direction: column;
-      color: #FFFFFF;
-    }
-    .pdf-v-head {
-      padding: calc(10px + var(--safe-top)) 12px 10px;
-      background: #1A1713;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .pdf-v-title {
-      flex: 1;
-      min-width: 0;
-      font-size: 13.5px;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .pdf-mode-bar {
-      padding: 8px 12px;
-      background: #2C2721;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 12px;
-    }
-    .seg-tabs {
-      display: inline-flex;
-      background: rgba(255,255,255,0.1);
-      border-radius: 99px;
-      padding: 2px;
-    }
-    .seg-tab {
-      padding: 5px 12px;
-      border-radius: 99px;
-      color: rgba(255,255,255,0.78);
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .seg-tab.active {
-      background: #B59056;
-      color: #FFFFFF;
-    }
-    .pdf-zoom-controls {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .pdf-zoom-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: rgba(255,255,255,0.14);
-      color: #FFFFFF;
-      font-weight: 700;
-      display: grid;
-      place-items: center;
-    }
-    .pdf-v-body {
-      flex: 1;
-      position: relative;
-      overflow: auto;
-      -webkit-overflow-scrolling: touch;
-      background: #3A342C;
-    }
-    .pdf-v-body iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      background: #FFFFFF;
-      display: block;
-    }
-    .pdf-pages-wrap {
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      min-height: 100%;
-    }
-    .pdf-page-canvas {
-      background: #FFFFFF;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.35);
-      max-width: none;
-      display: block;
-    }
-    .pdf-v-tip {
-      padding: 8px 12px calc(8px + var(--safe-bottom));
-      background: #1A1713;
-      font-size: 11.5px;
-      color: rgba(255,255,255,0.72);
-      text-align: center;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(0, 0, 0, 0.45);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
     }
 
-    /* ========== 账号菜单浮层 ========== */
-    .menu-sheet-item {
-      width: 100%;
-      padding: 13px 14px;
-      border-radius: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 9px;
-      font-size: 14.5px;
-      font-weight: 500;
-      text-align: left;
-    }
-    .menu-sheet-item:active { background: var(--surface-soft); }
-    .menu-sheet-item .sub { font-size: 12px; color: var(--ink-muted); font-weight: 400; }
+    .nav-arrow.prev { left: 12px; }
+    .nav-arrow.next { right: 12px; }
 
-    /* ========== Toast 与确认弹窗 ========== */
     .toast {
       position: fixed;
+      bottom: 22px;
       left: 50%;
-      bottom: calc(24px + var(--safe-bottom));
       transform: translateX(-50%);
-      z-index: 120;
-      padding: 10px 18px;
-      border-radius: 99px;
-      background: rgba(31, 27, 22, 0.94);
-      color: #FFFFFF;
-      font-size: 13.5px;
-      font-weight: 500;
-      box-shadow: 0 6px 22px rgba(0,0,0,0.28);
-      max-width: 88vw;
+      z-index: 100;
+      background: #1d2420;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      box-shadow: var(--shadow-lg);
+      max-width: 90vw;
       text-align: center;
-      animation: fadeIn 0.18s ease;
     }
 
-    .confirm-box {
-      width: 90%;
-      max-width: 340px;
-      background: var(--surface);
-      border-radius: 20px;
-      padding: 22px 20px 18px;
+    .empty-state {
       text-align: center;
-      box-shadow: var(--shadow-md);
-      margin: auto;
+      padding: 44px 16px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
     }
-    .confirm-box h4 { margin: 0 0 8px; font-size: 17px; }
-    .confirm-box p { margin: 0 0 18px; font-size: 13.5px; color: var(--ink-muted); line-height: 1.55; }
-    .confirm-btns { display: flex; gap: 10px; }
-    .confirm-btns button { flex: 1; }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+      .media-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .nav-arrow { width: 36px; height: 36px; font-size: 18px; }
+    }
   </style>
 </head>
 <body>
 
-  <!-- 未配置提示 -->
-  <section id="unconfiguredScreen" class="auth-screen hidden">
+  <!-- 登录页 -->
+  <section id="authView" class="auth-wrap">
     <div class="auth-card">
-      <div class="brand-mark"><img src="./icon-192.png" alt="图标" /></div>
-      <h1 class="auth-title" id="unconfTitle">富贵山庄 · 厅房图库</h1>
-      <p class="auth-sub">尚未完成后台连接设置</p>
-      <p class="auth-hint">请在仓库的 <strong>config.js</strong> 文件中填入部署后的接口网址，提交后刷新本页即可使用。</p>
-    </div>
-  </section>
+      <div class="brand-tag">富贵山庄 · 厅房图库</div>
+      <h1 class="auth-title">内部口令登录</h1>
+      <p class="auth-sub">请输入管理员口令或同事查看口令。所有照片与 PDF 均通过内部接口按需读取。</p>
 
-  <!-- 口令登录页 -->
-  <section id="authScreen" class="auth-screen hidden">
-    <div class="auth-card">
-      <div class="brand-mark"><img src="./icon-192.png" alt="图标" /></div>
-      <h1 class="auth-title" id="authTitle">富贵山庄 · 厅房图库</h1>
-      <p class="auth-sub" id="authSub">内部厅房实拍与资料库</p>
-      <form id="loginForm" autocomplete="off">
-        <div class="pwd-wrap">
-          <input id="passcodeInput" class="pwd-input" type="password" placeholder="请输入访问口令" autocomplete="current-password" />
-          <button type="button" class="pwd-eye" id="togglePwdBtn" aria-label="显示或隐藏口令">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
-          </button>
-        </div>
-        <button type="submit" class="btn-primary" id="loginSubmitBtn">进入图库</button>
-        <div class="auth-error" id="authError"></div>
-      </form>
-      <p class="auth-hint">输入同事查看口令即可浏览全部厅房与资料；<br/>输入管理员口令可新增、编辑与同步 Google Drive。</p>
+      <div class="form-group">
+        <label class="field-label" for="passcodeInput">访问口令</label>
+        <input id="passcodeInput" class="input" type="password" placeholder="输入口令后进入" autocomplete="current-password" />
+      </div>
+
+      <button id="loginBtn" class="btn btn-primary btn-block" type="button">进入图库</button>
+      <div id="authError" class="err-box hidden"></div>
     </div>
   </section>
 
   <!-- 主应用 -->
-  <div id="appShell" class="hidden">
-    <header class="app-header">
-      <div class="header-inner">
-        <div class="brand-row">
-          <div class="brand-icon"><img src="./icon-192.png" alt="图标" /></div>
-          <div class="brand-text">
-            <div class="brand-title-line">
-              <div class="brand-title" id="headerTitle">富贵山庄 · 厅房图库</div>
-              <span class="role-badge hidden" id="adminBadge">管理</span>
-            </div>
-            <div class="brand-meta" id="headerMeta">加载中…</div>
-          </div>
+  <div id="appView" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <h1 class="topbar-title">富贵山庄 · 厅房图库</h1>
+          <span id="roleBadge" class="role-pill">查看模式</span>
         </div>
-        <div class="header-actions">
-          <button class="btn-add-pill hidden" id="btnAddRoom" type="button">＋ 新增</button>
-          <button class="icon-btn" id="btnRefreshAll" type="button" aria-label="刷新清单" title="刷新清单">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
-          </button>
-          <button class="icon-btn" id="btnOpenMenu" type="button" aria-label="更多操作" title="更多操作">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/><circle cx="5" cy="12" r="1.4"/></svg>
-          </button>
+        <div class="topbar-actions">
+          <button id="addRoomBtn" class="btn btn-primary btn-sm hidden" type="button">+ 新建厅房</button>
+          <button id="syncAllBtn" class="btn btn-soft btn-sm hidden" type="button">同步全部 Drive</button>
+          <button id="refreshListBtn" class="btn btn-secondary btn-sm" type="button">刷新清单</button>
+          <button id="logoutBtn" class="btn btn-secondary btn-sm" type="button">退出</button>
         </div>
-      </div>
-
-      <div class="filter-bar">
-        <div class="search-row">
-          <div class="search-box">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-            <input id="searchInput" class="search-input" type="search" placeholder="搜索房间名称、区域、图案或备注…" />
-            <button id="searchClearBtn" class="search-clear hidden" type="button">×</button>
-          </div>
-          <button id="favFilterBtn" class="fav-toggle" type="button">★ 收藏</button>
-        </div>
-        <div id="zoneChips" class="zone-chips"></div>
       </div>
     </header>
 
-    <main class="main-wrap">
-      <div id="loadingGrid" class="room-grid hidden"></div>
-      <div id="roomGrid" class="room-grid"></div>
-      <div id="emptyState" class="hidden"></div>
+    <main class="container">
+      <!-- 厅房清单页 -->
+      <section id="listView">
+        <div class="toolbar">
+          <input id="searchInput" class="input search-box" type="search" placeholder="搜索厅房名称、区域、说明或备注..." />
+        </div>
+        <div id="zonePills" class="zone-pills"></div>
+        <div id="roomGrid" class="room-grid"></div>
+      </section>
+
+      <!-- 厅房详情页 -->
+      <section id="detailView" class="hidden">
+        <div style="margin-bottom: 12px;">
+          <button id="backToListBtn" class="btn btn-secondary btn-sm" type="button">← 返回厅房清单</button>
+        </div>
+
+        <div id="syncWarningBox" class="warn-box hidden"></div>
+
+        <div class="detail-head">
+          <div class="detail-top">
+            <div>
+              <h2 id="detailTitle" class="detail-title"></h2>
+              <p id="detailSub" class="detail-sub"></p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button id="refreshMediaBtn" class="btn btn-secondary btn-sm" type="button">刷新 / 同步 Drive</button>
+              <button id="editRoomBtn" class="btn btn-soft btn-sm hidden" type="button">编辑厅房</button>
+              <label class="btn btn-primary btn-sm hidden" id="uploadLabel" for="uploadFileInput">上传照片 / PDF</label>
+              <input id="uploadFileInput" type="file" accept="image/*,application/pdf" multiple class="hidden" />
+              <button id="deleteRoomBtn" class="btn btn-danger btn-sm hidden" type="button">删除厅房</button>
+            </div>
+          </div>
+          <div id="detailNote" class="detail-note hidden"></div>
+        </div>
+
+        <div class="tabs">
+          <button id="tabImages" class="tab-btn active" type="button">照片 (<span id="photoCountSpan">0</span>)</button>
+          <button id="tabPdfs" class="tab-btn" type="button">PDF (<span id="pdfCountSpan">0</span>)</button>
+        </div>
+
+        <div id="imagesPanel" class="media-grid"></div>
+        <div id="pdfsPanel" class="pdf-list hidden"></div>
+      </section>
     </main>
   </div>
 
-  <!-- 房间详情弹窗 -->
-  <div id="detailModal" class="modal-backdrop hidden">
-    <div class="modal-sheet fullscreen" role="dialog" aria-modal="true">
-      <div class="modal-header">
-        <h2 class="modal-title" id="detailHeaderTitle">厅房详情</h2>
-        <div style="display:flex;align-items:center;gap:8px;">
-          <button class="icon-btn" id="detailFavBtn" type="button" aria-label="收藏房间">☆</button>
-          <button class="modal-close" id="detailCloseBtn" type="button" aria-label="关闭">×</button>
-        </div>
+  <!-- 新建 / 编辑厅房弹窗 -->
+  <div id="roomModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="roomModalTitle" class="modal-title">新建厅房</h3>
+        <button id="closeRoomModalBtn" class="btn btn-secondary btn-sm" type="button">关闭</button>
       </div>
-      <div class="modal-body no-pad" id="detailBody">
-        <div class="carousel-wrap" id="carouselWrap">
-          <div class="carousel-track" id="carouselTrack"></div>
-          <span class="slide-sub-tag hidden" id="slideSubTag"></span>
-          <span class="carousel-zoom-hint hidden" id="carouselZoomHint">点击全屏放大</span>
-          <span class="carousel-counter hidden" id="carouselCounter">1 / 1</span>
-          <button class="carousel-nav prev hidden" id="carouselPrev" type="button">‹</button>
-          <button class="carousel-nav next hidden" id="carouselNext" type="button">›</button>
-        </div>
-        <div class="thumb-strip hidden" id="thumbStrip"></div>
 
-        <div class="detail-section">
-          <div class="detail-title-row">
-            <h1 class="detail-title" id="detailTitle"></h1>
+      <form id="roomForm">
+        <div class="form-group">
+          <label class="field-label" for="roomNameInput">厅房名称 *</label>
+          <input id="roomNameInput" class="input" type="text" required placeholder="例如：莲花厅 A / 贵宾套房 02" />
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="roomZoneInput">区域 / 楼层</label>
+          <input id="roomZoneInput" class="input" type="text" placeholder="例如：主楼 2F / 富贵生命馆" />
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="roomDriveInput">Google Drive 文件夹链接或 ID</label>
+          <div style="display:flex; gap:8px;">
+            <input id="roomDriveInput" class="input" type="text" placeholder="粘贴 Drive 文件夹链接（支持「与我共享」）" />
+            <button id="previewDriveBtn" class="btn btn-soft btn-sm" type="button">预览</button>
           </div>
-          <div class="detail-meta-row" id="detailMetaRow"></div>
-          <div class="sync-status-line" id="detailSyncLine">
-            <span id="detailSyncText">资料已同步</span>
-            <button class="sync-link-btn" id="detailRefreshBtn" type="button">↻ 刷新最新照片与 PDF</button>
-          </div>
-        </div>
-
-        <div class="detail-section hidden" id="detailDescSection">
-          <h3 class="info-block-title">图案与设计说明</h3>
-          <p class="info-block-text" id="detailDescText"></p>
-        </div>
-
-        <div class="detail-section hidden" id="detailNoteSection">
-          <h3 class="info-block-title">位置与备注</h3>
-          <p class="info-block-text" id="detailNoteText"></p>
-        </div>
-
-        <div class="detail-section hidden" id="detailPdfSection">
-          <h3 class="info-block-title">价格表与平面图（PDF）</h3>
-          <div class="pdf-list" id="detailPdfList"></div>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn-primary" id="btnCopyIntro" type="button" style="flex:1;">复制简介（发 WhatsApp）</button>
-        <button class="btn-outline hidden" id="btnEditFromDetail" type="button">编辑</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 管理员 新增 / 编辑房间 弹窗 -->
-  <div id="editModal" class="modal-backdrop hidden">
-    <div class="modal-sheet" role="dialog" aria-modal="true">
-      <div class="modal-header">
-        <h2 class="modal-title" id="editModalTitle">新增房间</h2>
-        <button class="modal-close" id="editCloseBtn" type="button" aria-label="关闭">×</button>
-      </div>
-      <div class="modal-body">
-        <div class="form-group">
-          <label class="form-label">房间名称 *</label>
-          <input id="fName" class="form-input" type="text" placeholder="输入厅房名称" />
-        </div>
-        <div class="form-group">
-          <label class="form-label">所属区域 / 馆别 <span class="opt">（选填，方便分类筛选）</span></label>
-          <input id="fZone" class="form-input" type="text" list="zoneSuggestions" placeholder="例如：SMY Old Zone 588 / 富贵生命馆" />
-          <datalist id="zoneSuggestions"></datalist>
-        </div>
-        <div class="form-group">
-          <label class="form-label">图案 / 设计说明 <span class="opt">（选填）</span></label>
-          <textarea id="fDesc" class="form-textarea" placeholder="输入图案寓意、设计亮点或材质说明"></textarea>
-        </div>
-        <div class="form-group">
-          <label class="form-label">位置 / 备注 <span class="opt">（选填）</span></label>
-          <input id="fNote" class="form-input" type="text" placeholder="输入楼层、朝向或其他补充信息" />
+          <div id="drivePreviewBox" class="preview-box hidden"></div>
         </div>
 
         <div class="form-group">
-          <label class="form-label">
-            <span>房间照片与 PDF 资料</span>
-            <span class="opt" id="pendingCountLabel">可多选上传至云端</span>
+          <label class="checkbox-row">
+            <input id="roomIncludeSubInput" type="checkbox" checked />
+            <span>同时扫描子文件夹中的照片与 PDF</span>
           </label>
-          <input id="localFileInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif,application/pdf" multiple class="hidden" />
-          <div class="upload-drop" id="uploadDropZone">
-            <div class="u-title">点击选择手机照片或 PDF 文件</div>
-            <div class="u-sub">照片自动高清压缩后上传云端，所有同事打开即可看到</div>
-          </div>
-
-          <!-- 紧跟上传虚线框下方的 Google Drive 文件夹连接按钮 -->
-          <button type="button" class="drive-connect-btn" id="toggleDrivePanelBtn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><path d="M12 11v6"/><path d="M9 14h6"/></svg>
-            <span id="toggleDrivePanelLabel">连接 Google Drive 文件夹自动同步</span>
-          </button>
-
-          <div class="drive-panel hidden" id="drivePanel">
-            <label class="form-label" style="margin-bottom:5px;">粘贴 Google Drive 文件夹链接或 ID</label>
-            <input id="fDriveUrl" class="form-input" type="text" placeholder="支持「与我共享」里的任意子文件夹链接" style="font-size:13.5px;padding:9px 11px;" />
-            <label class="checkbox-row">
-              <input id="fIncludeSub" type="checkbox" checked />
-              <span>同时扫描子文件夹里面的照片和 PDF</span>
-            </label>
-            <div style="display:flex;gap:8px;">
-              <button type="button" class="btn-dark" id="btnPreviewDrive" style="flex:1;height:40px;">读取并预览文件夹</button>
-              <button type="button" class="btn-outline hidden" id="btnUnlinkDrive" style="height:40px;">解除关联</button>
-            </div>
-            <div id="drivePreviewStatus"></div>
-          </div>
-
-          <!-- 待上传的本地文件预览 -->
-          <div id="pendingWrap" class="hidden" style="margin-top:12px;">
-            <div style="font-size:12px;color:var(--gold-deep);font-weight:600;margin-bottom:4px;">待上传（点击保存后自动上传云端）</div>
-            <div class="pending-grid" id="pendingGrid"></div>
-          </div>
-
-          <!-- 已有媒体管理（编辑模式） -->
-          <div id="existingMediaWrap" class="hidden" style="margin-top:14px;">
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
-              <span style="font-size:12.5px;font-weight:600;color:var(--ink-secondary);" id="existingMediaTitle">已保存的文件</span>
-              <span style="font-size:11.5px;color:var(--ink-muted);">点「封面」可切换卡片首图</span>
-            </div>
-            <div class="existing-grid" id="existingMediaGrid"></div>
-          </div>
         </div>
 
-        <div id="editDeleteWrap" class="hidden" style="margin-top:18px;padding-top:14px;border-top:1px dashed var(--border);">
-          <button type="button" class="btn-danger-soft" id="btnDeleteRoomInModal" style="width:100%;">删除此房间（不会删除 Google Drive 原文件）</button>
+        <div class="form-group">
+          <label class="field-label" for="roomDescInput">厅房简介</label>
+          <input id="roomDescInput" class="input" type="text" placeholder="简短说明面积、容纳人数或特色" />
         </div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn-outline" id="editCancelBtn" type="button" style="flex:0 0 92px;">取消</button>
-        <button class="btn-primary" id="editSaveBtn" type="button" style="flex:1;">保存并同步给团队</button>
-      </div>
+
+        <div class="form-group">
+          <label class="field-label" for="roomNoteInput">接待备注</label>
+          <textarea id="roomNoteInput" class="textarea" placeholder="例如：供奉流程、停车指引、报价补充说明"></textarea>
+        </div>
+
+        <div id="roomModalError" class="err-box hidden"></div>
+
+        <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
+          <button id="cancelRoomModalBtn" class="btn btn-secondary" type="button">取消</button>
+          <button id="saveRoomBtn" class="btn btn-primary" type="submit">保存厅房</button>
+        </div>
+      </form>
     </div>
   </div>
 
-  <!-- 更多操作菜单 -->
-  <div id="menuModal" class="modal-backdrop hidden">
-    <div class="modal-sheet" role="dialog" aria-modal="true" style="max-width:440px;">
-      <div class="modal-header">
-        <h2 class="modal-title">更多操作</h2>
-        <button class="modal-close" id="menuCloseBtn" type="button">×</button>
-      </div>
-      <div class="modal-body">
-        <div style="padding:12px 14px;border-radius:12px;background:var(--gold-soft);border:1px solid var(--gold-border);margin-bottom:14px;">
-          <div style="font-size:12px;color:var(--ink-muted);">当前身份</div>
-          <div style="font-size:15.5px;font-weight:700;color:var(--gold-deep);margin-top:2px;" id="menuRoleText">同事查看模式</div>
-        </div>
-
-        <button class="menu-sheet-item" id="menuRefreshRooms" type="button">
-          <div>
-            <div>刷新全部厅房清单</div>
-            <div class="sub">拉取管理员最新新增或修改的房间</div>
-          </div>
-          <span>↻</span>
-        </button>
-
-        <button class="menu-sheet-item hidden" id="menuSyncAllDrive" type="button">
-          <div>
-            <div>一键同步所有 Drive 文件夹</div>
-            <div class="sub">扫描所有已关联文件夹里的新照片与 PDF</div>
-          </div>
-          <span>⇄</span>
-        </button>
-
-        <button class="menu-sheet-item" id="menuClearCache" type="button">
-          <div>
-            <div>清除本地图片缓存</div>
-            <div class="sub" id="menuCacheInfo">释放手机存储空间，不影响云端数据</div>
-          </div>
-          <span>⌫</span>
-        </button>
-
-        <button class="menu-sheet-item" id="menuSwitchRole" type="button">
-          <div>
-            <div id="menuSwitchTitle">切换为管理员模式</div>
-            <div class="sub" id="menuSwitchSub">输入管理员口令解锁新增、编辑与删除</div>
-          </div>
-          <span>→</span>
-        </button>
-
-        <button class="menu-sheet-item" id="menuLogout" type="button" style="color:var(--danger);border-color:#EFC7C4;">
-          <div>退出登录</div>
-          <span>⎋</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 全屏图片灯箱 -->
+  <!-- 图片灯箱 -->
   <div id="lightbox" class="lightbox hidden">
-    <div class="lb-top">
-      <div class="lb-info">
-        <div class="lb-count" id="lbCount">1 / 1</div>
-        <div class="lb-name" id="lbName"></div>
+    <div class="lightbox-top">
+      <div style="min-width:0;">
+        <div id="lbTitle" style="font-size:14px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></div>
+        <div id="lbMeta" style="font-size:12px; opacity:0.75;"></div>
       </div>
-      <div style="display:flex;align-items:center;">
-        <button class="lb-btn" id="lbDownloadBtn" type="button">保存</button>
-        <button class="lb-btn" id="lbCloseBtn" type="button">关闭 ×</button>
-      </div>
-    </div>
-    <div class="lb-stage" id="lbStage">
-      <img id="lbImg" src="" alt="房间照片" />
-      <button class="lb-nav prev" id="lbPrevBtn" type="button">‹</button>
-      <button class="lb-nav next" id="lbNextBtn" type="button">›</button>
-    </div>
-    <div class="lb-bottom">双击或双指缩放 · 左右滑动切换照片</div>
-  </div>
-
-  <!-- 全屏 PDF 预览器 -->
-  <div id="pdfViewer" class="pdf-viewer-overlay hidden">
-    <div class="pdf-v-head">
-      <button class="lb-btn" id="pdfCloseBtn" type="button" style="margin-left:0;">‹ 返回</button>
-      <div class="pdf-v-title" id="pdfViewerTitle">PDF 预览</div>
-      <a class="lb-btn" id="pdfExternalLink" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">外链</a>
-    </div>
-    <div class="pdf-mode-bar">
-      <div class="seg-tabs">
-        <button class="seg-tab active" id="pdfTabIframe" type="button">内嵌预览</button>
-        <button class="seg-tab" id="pdfTabProxy" type="button">代理直看</button>
-      </div>
-      <div class="pdf-zoom-controls hidden" id="pdfZoomControls">
-        <span id="pdfPageInfo" style="margin-right:4px;color:rgba(255,255,255,0.82);">0 页</span>
-        <button class="pdf-zoom-btn" id="pdfZoomOut" type="button">−</button>
-        <span id="pdfZoomText" style="min-width:40px;text-align:center;">100%</span>
-        <button class="pdf-zoom-btn" id="pdfZoomIn" type="button">＋</button>
+      <div style="display:flex; gap:8px;">
+        <button id="lbDownloadBtn" class="btn btn-secondary btn-sm" type="button">下载</button>
+        <button id="lbCloseBtn" class="btn btn-primary btn-sm" type="button">关闭</button>
       </div>
     </div>
-    <div class="pdf-v-body" id="pdfViewerBody">
-      <iframe id="pdfIframe" src="about:blank" allow="autoplay"></iframe>
-      <div id="pdfProxyContainer" class="pdf-pages-wrap hidden"></div>
-    </div>
-    <div class="pdf-v-tip" id="pdfViewerTip">
-      <span>若上方显示「需要权限」或空白，请切换至右上「代理直看」免登录直接浏览。</span>
+    <div class="lightbox-body">
+      <button id="lbPrevBtn" class="nav-arrow prev" type="button">‹</button>
+      <img id="lbImg" alt="预览图片" />
+      <button id="lbNextBtn" class="nav-arrow next" type="button">›</button>
     </div>
   </div>
 
-  <!-- 自定义确认框 -->
-  <div id="confirmModal" class="modal-backdrop hidden" style="z-index:110;align-items:center;">
-    <div class="confirm-box">
-      <h4 id="confirmTitle">确认操作</h4>
-      <p id="confirmText"></p>
-      <div class="confirm-btns">
-        <button class="btn-outline" id="confirmCancelBtn" type="button">取消</button>
-        <button class="btn-primary" id="confirmOkBtn" type="button">确定</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast -->
   <div id="toast" class="toast hidden"></div>
 
   <script>
-    (function () {
-      'use strict';
+    // 重要：这里填入你部署后获得的 Google Apps Script Web App /exec 地址
+    var GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbz-PLACEHOLDER/exec';
 
-      // ================= 配置与常量 =================
-      var CFG = window.APP_CONFIG || {};
-      var API_URL = String(CFG.API_URL || '').trim();
-      var APP_TITLE = String(CFG.APP_TITLE || '富贵山庄 · 厅房图库');
-      var APP_SUBTITLE = String(CFG.APP_SUBTITLE || '内部厅房实拍与资料库');
+    var state = {
+      passcode: '',
+      role: '',
+      rooms: [],
+      activeZone: '全部',
+      search: '',
+      currentRoomId: null,
+      currentRoom: null,
+      images: [],
+      pdfs: [],
+      activeTab: 'images',
+      editingRoomId: null,
+      thumbCache: {},
+      lightboxIndex: -1
+    };
 
-      var LS_KEYS = {
-        PASSCODE: 'nv_passcode_v2',
-        ROLE: 'nv_role_v2',
-        FAVS: 'nv_favorites_v2',
-        ROOMS: 'nv_rooms_cache_v2'
-      };
+    function $(id) { return document.getElementById(id); }
 
-      var MAX_CONCURRENT_PROXY = 3;
-      var MAX_IDB_CACHE_ITEMS = 80;
-      var PDFJS_CDN = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
-      var PDFJS_WORKER_CDN = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    function showToast(msg, ms) {
+      var el = $('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(function () { el.classList.add('hidden'); }, ms || 2600);
+    }
 
-      // ================= 全局状态 =================
-      var state = {
-        passcode: '',
-        role: '', // 'viewer' | 'admin'
-        rooms: [],
-        activeZone: '全部',
-        search: '',
-        onlyFav: false,
-        favs: new Set(),
-        // 当前打开的详情房间
-        detailRoom: null,
-        detailImages: [],
-        detailPdfs: [],
-        activeSlideIdx: 0,
-        // 编辑弹窗状态
-        editingRoom: null,
-        editingImages: [],
-        editingPdfs: [],
-        editingDriveFolderId: '',
-        editingCoverFileId: '',
-        pendingLocalFiles: [], // { file, name, mime, kind, base64, previewUrl }
-        // 灯箱
-        lbIndex: 0,
-        lbScale: 1,
-        lbTx: 0,
-        lbTy: 0,
-        // PDF 预览器
-        pdfFile: null,
-        pdfMode: 'iframe',
-        pdfDoc: null,
-        pdfScale: 1,
-        pdfBaseWidth: 0,
-        pdfRenderToken: 0,
-        // 内存缓存
-        memDataUrlCache: new Map(), // fileId -> dataUrl
-        proxyQueue: [],
-        proxyRunning: 0
-      };
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, function (c) {
+        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+      });
+    }
 
-      var toastTimer = null;
-      var confirmCallback = null;
-      var idbPromise = null;
-      var pdfjsLoadingPromise = null;
+    function formatSize(bytes) {
+      var n = Number(bytes || 0);
+      if (!n) return '';
+      if (n < 1024) return n + ' B';
+      if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+      return (n / (1024 * 1024)).toFixed(1) + ' MB';
+    }
 
-      // ================= DOM 速查 =================
-      function $(id) { return document.getElementById(id); }
-
-      function escHtml(s) {
-        return String(s == null ? '' : s)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
+    async function apiPost(action, payload) {
+      if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.indexOf('PLACEHOLDER') !== -1) {
+        throw new Error('请先在 index.html 底部填入你的 Google Apps Script Web App /exec 地址。');
       }
-
-      function showToast(msg, ms) {
-        var el = $('toast');
-        el.textContent = msg;
-        el.classList.remove('hidden');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          el.classList.add('hidden');
-        }, ms || 2600);
+      var body = Object.assign({ action: action, passcode: state.passcode }, payload || {});
+      var res = await fetch(GAS_WEB_APP_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(body)
+      });
+      var text = await res.text();
+      var data;
+      try {
+        data = JSON.parse(text);
+      } catch (e) {
+        throw new Error('后端返回非 JSON 内容，请检查 Apps Script 部署权限（需设为「任何人」）。');
       }
-
-      function askConfirm(title, text, okText, isDanger, onOk) {
-        $('confirmTitle').textContent = title;
-        $('confirmText').textContent = text;
-        var okBtn = $('confirmOkBtn');
-        okBtn.textContent = okText || '确定';
-        okBtn.style.background = isDanger ? '#B93E37' : '';
-        okBtn.style.boxShadow = isDanger ? '0 4px 12px rgba(185,62,55,0.28)' : '';
-        confirmCallback = onOk;
-        $('confirmModal').classList.remove('hidden');
-      }
-
-      function formatSize(bytes) {
-        var b = Number(bytes || 0);
-        if (!b) return '';
-        if (b < 1024) return b + ' B';
-        if (b < 1024 * 1024) return (b / 1024).toFixed(0) + ' KB';
-        return (b / 1024 / 1024).toFixed(1) + ' MB';
-      }
-
-      function formatTime(iso) {
-        if (!iso) return '';
-        var d = new Date(iso);
-        if (isNaN(d.getTime())) return '';
-        var pad = function (n) { return n < 10 ? '0' + n : '' + n; };
-        return d.getMonth() + 1 + '/' + d.getDate() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
-      }
-
-      function driveThumbUrl(id, sz) {
-        return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w' + (sz || 1200);
-      }
-      function driveLh3Url(id, sz) {
-        return 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(id) + '=w' + (sz || 1600);
-      }
-      function drivePdfPreviewUrl(id) {
-        return 'https://drive.google.com/file/d/' + encodeURIComponent(id) + '/preview';
-      }
-      function driveFileViewUrl(id) {
-        return 'https://drive.google.com/file/d/' + encodeURIComponent(id) + '/view';
-      }
-
-      // ================= IndexedDB 本地图片缓存 =================
-      function openIdb() {
-        if (idbPromise) return idbPromise;
-        idbPromise = new Promise(function (resolve) {
-          if (!window.indexedDB) return resolve(null);
-          try {
-            var req = indexedDB.open('nv_media_cache_v2', 1);
-            req.onupgradeneeded = function (e) {
-              var db = e.target.result;
-              if (!db.objectStoreNames.contains('images')) {
-                var store = db.createObjectStore('images', { keyPath: 'id' });
-                store.createIndex('ts', 'ts', { unique: false });
-              }
-            };
-            req.onsuccess = function (e) { resolve(e.target.result); };
-            req.onerror = function () { resolve(null); };
-          } catch (e) {
-            resolve(null);
-          }
-        });
-        return idbPromise;
-      }
-
-      function idbGetImage(id) {
-        return openIdb().then(function (db) {
-          if (!db) return null;
-          return new Promise(function (resolve) {
-            try {
-              var tx = db.transaction('images', 'readonly');
-              var req = tx.objectStore('images').get(id);
-              req.onsuccess = function () { resolve(req.result ? req.result.dataUrl : null); };
-              req.onerror = function () { resolve(null); };
-            } catch (e) { resolve(null); }
-          });
-        });
-      }
-
-      function idbPutImage(id, dataUrl) {
-        return openIdb().then(function (db) {
-          if (!db) return;
-          try {
-            var tx = db.transaction('images', 'readwrite');
-            var store = tx.objectStore('images');
-            store.put({ id: id, dataUrl: dataUrl, ts: Date.now() });
-            // 超过上限时顺手清理最旧条目
-            var countReq = store.count();
-            countReq.onsuccess = function () {
-              if (countReq.result > MAX_IDB_CACHE_ITEMS) {
-                var delCount = countReq.result - MAX_IDB_CACHE_ITEMS;
-                var idx = store.index('ts').openCursor();
-                idx.onsuccess = function (ev) {
-                  var cur = ev.target.result;
-                  if (cur && delCount > 0) {
-                    cur.delete();
-                    delCount--;
-                    cur.continue();
-                  }
-                };
-              }
-            };
-          } catch (e) {}
-        });
-      }
-
-      function idbCountImages() {
-        return openIdb().then(function (db) {
-          if (!db) return 0;
-          return new Promise(function (resolve) {
-            try {
-              var tx = db.transaction('images', 'readonly');
-              var req = tx.objectStore('images').count();
-              req.onsuccess = function () { resolve(req.result || 0); };
-              req.onerror = function () { resolve(0); };
-            } catch (e) { resolve(0); }
-          });
-        });
-      }
-
-      function idbClearAll() {
-        state.memDataUrlCache.clear();
-        return openIdb().then(function (db) {
-          if (!db) return;
-          return new Promise(function (resolve) {
-            try {
-              var tx = db.transaction('images', 'readwrite');
-              tx.objectStore('images').clear();
-              tx.oncomplete = resolve;
-              tx.onerror = resolve;
-            } catch (e) { resolve(); }
-          });
-        });
-      }
-
-      // ================= API 通信 =================
-      function apiPost(action, body) {
-        var payload = Object.assign({ action: action, passcode: state.passcode }, body || {});
-        return fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload),
-          redirect: 'follow'
-        }).then(function (res) {
-          return res.text();
-        }).then(function (txt) {
-          var json;
-          try {
-            json = JSON.parse(txt);
-          } catch (e) {
-            throw new Error('后台返回格式异常，请确认接口部署正确。');
-          }
-          if (!json.ok && json.code === 'AUTH_FAILED' && action !== 'login') {
-            handleAuthInvalidated(json.error);
-          }
-          return json;
-        });
-      }
-
-      function handleAuthInvalidated(msg) {
-        state.passcode = '';
-        state.role = '';
-        localStorage.removeItem(LS_KEYS.PASSCODE);
-        localStorage.removeItem(LS_KEYS.ROLE);
-        localStorage.removeItem(LS_KEYS.ROOMS);
-        closeAllOverlays();
-        showAuthScreen(msg || '口令已失效，请重新登录。');
-      }
-
-      function fetchImageDataUrlQueued(fileId) {
-        if (state.memDataUrlCache.has(fileId)) {
-          return Promise.resolve(state.memDataUrlCache.get(fileId));
+      if (!data.ok) {
+        if (data.code === 'AUTH_FAILED') {
+          logout('口令已失效或不正确，请重新登录。');
         }
-        return idbGetImage(fileId).then(function (cached) {
-          if (cached) {
-            state.memDataUrlCache.set(fileId, cached);
-            return cached;
-          }
-          return new Promise(function (resolve, reject) {
-            state.proxyQueue.push({ fileId: fileId, resolve: resolve, reject: reject });
-            drainProxyQueue();
-          });
-        });
+        throw new Error(data.error || '请求失败');
       }
+      return data;
+    }
 
-      function drainProxyQueue() {
-        while (state.proxyRunning < MAX_CONCURRENT_PROXY && state.proxyQueue.length > 0) {
-          var task = state.proxyQueue.shift();
-          if (state.memDataUrlCache.has(task.fileId)) {
-            task.resolve(state.memDataUrlCache.get(task.fileId));
-            continue;
-          }
-          state.proxyRunning++;
-          (function (t) {
-            apiPost('getFileBase64', { fileId: t.fileId, kind: 'img' })
-              .then(function (res) {
-                if (!res.ok || !res.base64) {
-                  throw new Error(res.error || '加载失败');
-                }
-                var dataUrl = 'data:' + (res.mimeType || 'image/jpeg') + ';base64,' + res.base64;
-                state.memDataUrlCache.set(t.fileId, dataUrl);
-                idbPutImage(t.fileId, dataUrl);
-                t.resolve(dataUrl);
-              })
-              .catch(function (err) {
-                t.reject(err);
-              })
-              .finally(function () {
-                state.proxyRunning--;
-                drainProxyQueue();
-              });
-          })(task);
-        }
+    function logout(msg) {
+      state.passcode = '';
+      state.role = '';
+      state.currentRoomId = null;
+      sessionStorage.removeItem('fg_gallery_passcode');
+      $('appView').classList.add('hidden');
+      $('authView').classList.remove('hidden');
+      $('passcodeInput').value = '';
+      if (msg) {
+        $('authError').textContent = msg;
+        $('authError').classList.remove('hidden');
       }
+    }
 
-      // 智能图片加载器：本地缓存 -> Drive 缩略图 -> lh3 -> 后台代理读图
-      function loadDriveImage(imgEl, fileId, sizeHint, placeholderEl) {
-        if (!fileId) {
-          imgEl.style.opacity = '0';
-          if (placeholderEl) {
-            placeholderEl.classList.add('static');
-            placeholderEl.textContent = '暂无封面图';
-          }
-          return;
-        }
-        imgEl.dataset.fileId = fileId;
-        var currentFileId = fileId;
-        var stage = 0;
+    function applyRoleUI() {
+      var isAdmin = state.role === 'admin';
+      var badge = $('roleBadge');
+      badge.textContent = isAdmin ? '管理员模式' : '查看模式';
+      badge.className = 'role-pill' + (isAdmin ? '' : ' viewer');
 
-        function markLoaded() {
-          if (imgEl.dataset.fileId !== currentFileId) return;
-          imgEl.style.opacity = '1';
-          if (placeholderEl) placeholderEl.classList.add('hidden');
-        }
-        function markFailed() {
-          if (imgEl.dataset.fileId !== currentFileId) return;
-          if (placeholderEl) {
-            placeholderEl.classList.remove('hidden');
-            placeholderEl.classList.add('static');
-            placeholderEl.textContent = '图片暂无法加载';
-          }
-        }
+      $('addRoomBtn').classList.toggle('hidden', !isAdmin);
+      $('syncAllBtn').classList.toggle('hidden', !isAdmin);
+      $('editRoomBtn').classList.toggle('hidden', !isAdmin);
+      $('uploadLabel').classList.toggle('hidden', !isAdmin);
+      $('deleteRoomBtn').classList.toggle('hidden', !isAdmin);
+    }
 
-        // 先查内存 / IndexedDB 缓存
-        if (state.memDataUrlCache.has(fileId)) {
-          imgEl.onload = markLoaded;
-          imgEl.onerror = markFailed;
-          imgEl.src = state.memDataUrlCache.get(fileId);
-          return;
-        }
-
-        imgEl.style.opacity = '0';
-        idbGetImage(fileId).then(function (cached) {
-          if (imgEl.dataset.fileId !== currentFileId) return;
-          if (cached) {
-            state.memDataUrlCache.set(fileId, cached);
-            imgEl.onload = markLoaded;
-            imgEl.onerror = markFailed;
-            imgEl.src = cached;
-            return;
-          }
-
-          imgEl.onload = markLoaded;
-          imgEl.onerror = function () {
-            if (imgEl.dataset.fileId !== currentFileId) return;
-            stage++;
-            if (stage === 1) {
-              imgEl.src = driveLh3Url(fileId, sizeHint || 1400);
-            } else if (stage === 2) {
-              fetchImageDataUrlQueued(fileId).then(function (dataUrl) {
-                if (imgEl.dataset.fileId !== currentFileId) return;
-                imgEl.onload = markLoaded;
-                imgEl.onerror = markFailed;
-                imgEl.src = dataUrl;
-              }).catch(markFailed);
-            } else {
-              markFailed();
-            }
-          };
-          imgEl.src = driveThumbUrl(fileId, sizeHint || 1000);
-        });
+    async function doLogin(passcode) {
+      var code = String(passcode || '').trim();
+      if (!code) {
+        $('authError').textContent = '请输入访问口令。';
+        $('authError').classList.remove('hidden');
+        return;
       }
-
-      // ================= 收藏管理 =================
-      function loadFavs() {
-        try {
-          var arr = JSON.parse(localStorage.getItem(LS_KEYS.FAVS) || '[]');
-          state.favs = new Set(Array.isArray(arr) ? arr : []);
-        } catch (e) {
-          state.favs = new Set();
-        }
-      }
-      function toggleFav(roomId) {
-        if (state.favs.has(roomId)) state.favs.delete(roomId);
-        else state.favs.add(roomId);
-        localStorage.setItem(LS_KEYS.FAVS, JSON.stringify(Array.from(state.favs)));
-        renderRooms();
-        if (state.detailRoom && state.detailRoom.id === roomId) {
-          updateDetailFavBtn();
-        }
-      }
-      function updateDetailFavBtn() {
-        var btn = $('detailFavBtn');
-        var faved = state.detailRoom && state.favs.has(state.detailRoom.id);
-        btn.textContent = faved ? '★' : '☆';
-        btn.style.color = faved ? '#C9912E' : '';
-      }
-
-      // ================= 页面切换与登录 =================
-      function applyTitles() {
-        document.title = APP_TITLE;
-        $('unconfTitle').textContent = APP_TITLE;
-        $('authTitle').textContent = APP_TITLE;
-        $('authSub').textContent = APP_SUBTITLE;
-        $('headerTitle').textContent = APP_TITLE;
-      }
-
-      function showUnconfigured() {
-        $('unconfiguredScreen').classList.remove('hidden');
-        $('authScreen').classList.add('hidden');
-        $('appShell').classList.add('hidden');
-      }
-
-      function showAuthScreen(errMsg) {
-        $('unconfiguredScreen').classList.add('hidden');
-        $('authScreen').classList.remove('hidden');
-        $('appShell').classList.add('hidden');
-        $('authError').textContent = errMsg || '';
-        $('passcodeInput').value = '';
-      }
-
-      function enterApp() {
-        $('unconfiguredScreen').classList.add('hidden');
-        $('authScreen').classList.add('hidden');
-        $('appShell').classList.remove('hidden');
-        var isAdmin = state.role === 'admin';
-        $('adminBadge').classList.toggle('hidden', !isAdmin);
-        $('btnAddRoom').classList.toggle('hidden', !isAdmin);
-        $('menuSyncAllDrive').classList.toggle('hidden', !isAdmin);
-        $('menuRoleText').textContent = isAdmin ? '管理员模式（可新增、编辑与同步）' : '同事查看模式（只读浏览）';
-        $('menuSwitchTitle').textContent = isAdmin ? '切换回同事查看模式' : '切换为管理员模式';
-        $('menuSwitchSub').textContent = isAdmin ? '临时隐藏编辑与删除按钮，防误触' : '输入管理员口令解锁新增、编辑与同步';
-
-        // 先读取本地缓存秒开，再后台同步最新清单
-        try {
-          var cached = JSON.parse(localStorage.getItem(LS_KEYS.ROOMS) || 'null');
-          if (Array.isArray(cached) && cached.length > 0) {
-            state.rooms = cached;
-            renderZoneChips();
-            renderRooms();
-          }
-        } catch (e) {}
-
-        fetchRooms(state.rooms.length === 0);
-      }
-
-      function doLogin(passcode) {
-        var code = String(passcode || '').trim();
-        if (!code) {
-          $('authError').textContent = '请输入访问口令。';
-          return;
-        }
-        var btn = $('loginSubmitBtn');
-        btn.disabled = true;
-        btn.textContent = '验证中…';
-        $('authError').textContent = '';
-
+      $('authError').classList.add('hidden');
+      $('loginBtn').disabled = true;
+      $('loginBtn').textContent = '验证中...';
+      try {
         state.passcode = code;
-        apiPost('login', { passcode: code })
-          .then(function (res) {
-            if (!res.ok) {
-              state.passcode = '';
-              $('authError').textContent = res.error || '口令不正确。';
-              return;
-            }
-            state.role = res.role;
-            localStorage.setItem(LS_KEYS.PASSCODE, code);
-            localStorage.setItem(LS_KEYS.ROLE, res.role);
-            enterApp();
-          })
-          .catch(function (err) {
-            state.passcode = '';
-            $('authError').textContent = '网络或接口连接失败：' + (err.message || err);
-          })
-          .finally(function () {
-            btn.disabled = false;
-            btn.textContent = '进入图库';
-          });
+        var data = await apiPost('login', {});
+        state.role = data.role;
+        sessionStorage.setItem('fg_gallery_passcode', code);
+        applyRoleUI();
+        $('authView').classList.add('hidden');
+        $('appView').classList.remove('hidden');
+        await loadRooms();
+      } catch (err) {
+        state.passcode = '';
+        $('authError').textContent = err.message || '登录失败';
+        $('authError').classList.remove('hidden');
+      } finally {
+        $('loginBtn').disabled = false;
+        $('loginBtn').textContent = '进入图库';
       }
+    }
 
-      // ================= 拉取与渲染房间清单 =================
-      function showSkeletons(show) {
-        var g = $('loadingGrid');
-        if (!show) {
-          g.classList.add('hidden');
-          return;
-        }
-        var html = '';
-        for (var i = 0; i < 6; i++) {
-          html += '<div class="skeleton-card"><div class="skel-img"></div><div class="skel-lines"><div class="skel-line" style="width:65%;"></div><div class="skel-line" style="width:38%;"></div><div class="skel-line" style="width:90%;"></div></div></div>';
-        }
-        g.innerHTML = html;
-        g.classList.remove('hidden');
-      }
+    async function loadRooms() {
+      var data = await apiPost('listRooms', {});
+      state.rooms = Array.isArray(data.rooms) ? data.rooms : [];
+      renderZones();
+      renderRooms();
+    }
 
-      function fetchRooms(showLoader) {
-        if (showLoader) {
-          $('roomGrid').innerHTML = '';
-          $('emptyState').classList.add('hidden');
-          showSkeletons(true);
+    function renderZones() {
+      var zones = ['全部'];
+      var seen = { '全部': true };
+      state.rooms.forEach(function (r) {
+        var z = (r.zone || '').trim();
+        if (z && !seen[z]) {
+          seen[z] = true;
+          zones.push(z);
         }
-        $('btnRefreshAll').classList.add('spin');
-        return apiPost('listRooms')
-          .then(function (res) {
-            if (!res.ok) {
-              showToast(res.error || '拉取清单失败');
-              return;
-            }
-            state.rooms = res.rooms || [];
-            localStorage.setItem(LS_KEYS.ROOMS, JSON.stringify(state.rooms));
-            renderZoneChips();
-            renderRooms();
-          })
-          .catch(function (err) {
-            showToast('刷新失败：' + (err.message || err));
-            if (state.rooms.length === 0) renderRooms();
-          })
-          .finally(function () {
-            showSkeletons(false);
-            $('btnRefreshAll').classList.remove('spin');
-          });
-      }
+      });
+      if (!seen[state.activeZone]) state.activeZone = '全部';
 
-      function getDistinctZones() {
-        var map = new Set();
-        state.rooms.forEach(function (r) {
-          if (r.zone && r.zone.trim()) map.add(r.zone.trim());
+      $('zonePills').innerHTML = zones.map(function (z) {
+        var cls = z === state.activeZone ? 'zone-pill active' : 'zone-pill';
+        return '<button class="' + cls + '" data-zone="' + escapeHtml(z) + '" type="button">' + escapeHtml(z) + '</button>';
+      }).join('');
+
+      Array.prototype.forEach.call($('zonePills').querySelectorAll('.zone-pill'), function (btn) {
+        btn.addEventListener('click', function () {
+          state.activeZone = btn.getAttribute('data-zone');
+          renderZones();
+          renderRooms();
         });
-        return Array.from(map).sort(function (a, b) {
-          return a.localeCompare(b, 'zh-CN', { numeric: true });
-        });
+      });
+    }
+
+    function renderRooms() {
+      var q = state.search.trim().toLowerCase();
+      var list = state.rooms.filter(function (r) {
+        if (state.activeZone !== '全部' && (r.zone || '').trim() !== state.activeZone) return false;
+        if (!q) return true;
+        var hay = [r.name, r.zone, r.desc, r.note].join(' ').toLowerCase();
+        return hay.indexOf(q) !== -1;
+      });
+
+      if (!list.length) {
+        $('roomGrid').innerHTML = '<div class="empty-state" style="grid-column:1/-1;">暂无匹配的厅房。' +
+          (state.role === 'admin' ? '点击右上角「+ 新建厅房」即可添加。' : '') + '</div>';
+        return;
       }
 
-      function renderZoneChips() {
-        var zones = getDistinctZones();
-        if (state.activeZone !== '全部' && zones.indexOf(state.activeZone) === -1) {
-          state.activeZone = '全部';
-        }
-        var wrap = $('zoneChips');
-        var dl = $('zoneSuggestions');
-        dl.innerHTML = zones.map(function (z) { return '<option value="' + escHtml(z) + '"></option>'; }).join('');
-
-        if (zones.length === 0) {
-          wrap.innerHTML = '';
-          return;
-        }
-        var list = ['全部'].concat(zones);
-        wrap.innerHTML = list.map(function (z) {
-          var cls = z === state.activeZone ? 'chip active' : 'chip';
-          return '<button type="button" class="' + cls + '" data-zone="' + escHtml(z) + '">' + escHtml(z) + '</button>';
-        }).join('');
-        wrap.querySelectorAll('.chip').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            state.activeZone = btn.dataset.zone;
-            renderZoneChips();
-            renderRooms();
-          });
-        });
-      }
-
-      function getFilteredRooms() {
-        var q = state.search.trim().toLowerCase();
-        return state.rooms.filter(function (r) {
-          if (state.onlyFav && !state.favs.has(r.id)) return false;
-          if (state.activeZone !== '全部' && (r.zone || '').trim() !== state.activeZone) return false;
-          if (q) {
-            var hay = [r.name, r.zone, r.desc, r.note].join(' ').toLowerCase();
-            if (hay.indexOf(q) === -1) return false;
-          }
-          return true;
-        });
-      }
-
-      function renderRooms() {
-        var list = getFilteredRooms();
-        $('headerMeta').textContent = state.rooms.length === 0
-          ? '尚未添加房间'
-          : ('共 ' + state.rooms.length + ' 间' + (list.length !== state.rooms.length ? ' · 当前显示 ' + list.length + ' 间' : ''));
-
-        var grid = $('roomGrid');
-        var empty = $('emptyState');
-
-        if (list.length === 0) {
-          grid.innerHTML = '';
-          empty.classList.remove('hidden');
-          if (state.rooms.length === 0) {
-            if (state.role === 'admin') {
-              empty.innerHTML =
-                '<div class="empty-card">' +
-                  '<div class="empty-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>' +
-                  '<h3>图库目前是空的</h3>' +
-                  '<p>点击下方按钮新增第一间厅房。你可以上传手机实拍图，也可以直接连接 Google Drive 文件夹自动同步照片和 PDF，保存后所有同事都能看到。</p>' +
-                  '<button class="btn-primary" id="emptyAddBtn" type="button">＋ 新增第一个房间</button>' +
-                '</div>';
-              $('emptyAddBtn').addEventListener('click', function () { openEditModal(null); });
-            } else {
-              empty.innerHTML =
-                '<div class="empty-card">' +
-                  '<div class="empty-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>' +
-                  '<h3>暂时还没有厅房资料</h3>' +
-                  '<p>管理员尚未添加房间照片，添加完成后点击右上角刷新即可查看。</p>' +
-                '</div>';
-            }
-          } else {
-            empty.innerHTML =
-              '<div class="empty-card">' +
-                '<h3>没有符合条件的房间</h3>' +
-                '<p>试试换个关键词、切换区域筛选或关闭「只看收藏」。</p>' +
-                '<button class="btn-outline" id="emptyResetBtn" type="button">重置筛选</button>' +
-              '</div>';
-            $('emptyResetBtn').addEventListener('click', function () {
-              state.search = '';
-              state.activeZone = '全部';
-              state.onlyFav = false;
-              $('searchInput').value = '';
-              $('searchClearBtn').classList.add('hidden');
-              $('favFilterBtn').classList.remove('active');
-              renderZoneChips();
-              renderRooms();
-            });
-          }
-          return;
-        }
-
-        empty.classList.add('hidden');
-        var isAdmin = state.role === 'admin';
-        grid.innerHTML = list.map(function (r) {
-          var faved = state.favs.has(r.id);
-          var badges = '';
-          if (r.photoCount > 0) badges += '<span class="badge-pill">图 ' + r.photoCount + '</span>';
-          if (r.pdfCount > 0) badges += '<span class="badge-pill pdf">PDF ' + r.pdfCount + '</span>';
-          if (!r.photoCount && !r.pdfCount) badges += '<span class="badge-pill">待上传资料</span>';
-
-          return (
-            '<article class="room-card" data-id="' + escHtml(r.id) + '">' +
-              '<div class="card-media">' +
-                '<div class="media-placeholder" data-ph="' + escHtml(r.id) + '">加载中…</div>' +
-                '<img alt="' + escHtml(r.name) + '" data-cover="' + escHtml(r.coverFileId || '') + '" style="opacity:0;" loading="lazy" />' +
-                '<div class="card-badges">' + badges + '</div>' +
-                '<button type="button" class="card-fav-btn ' + (faved ? 'faved' : '') + '" data-fav="' + escHtml(r.id) + '" aria-label="收藏">' + (faved ? '★' : '☆') + '</button>' +
+      $('roomGrid').innerHTML = list.map(function (r) {
+        var coverId = r.coverFileId || '';
+        var thumbHtml = coverId
+          ? '<img id="cov_' + escapeHtml(r.id) + '" alt="' + escapeHtml(r.name) + '" /><span>加载封面中...</span>'
+          : '<span>暂无封面照片</span>';
+        return (
+          '<article class="room-card" data-room-id="' + escapeHtml(r.id) + '">' +
+            '<div class="room-cover">' +
+              thumbHtml +
+              (r.zone ? '<span class="room-zone-badge">' + escapeHtml(r.zone) + '</span>' : '') +
+            '</div>' +
+            '<div class="room-body">' +
+              '<h3 class="room-name">' + escapeHtml(r.name) + '</h3>' +
+              (r.desc ? '<p class="room-desc">' + escapeHtml(r.desc) + '</p>' : '') +
+              '<div class="room-meta">' +
+                '<span>照片 ' + Number(r.photoCount || 0) + ' · PDF ' + Number(r.pdfCount || 0) + '</span>' +
+                '<span>查看 →</span>' +
               '</div>' +
-              '<div class="card-body">' +
-                '<div class="card-top-row"><h3 class="card-title">' + escHtml(r.name) + '</h3></div>' +
-                (r.zone ? '<span class="zone-tag">' + escHtml(r.zone) + '</span>' : '') +
-                (r.desc ? '<p class="card-desc">' + escHtml(r.desc) + '</p>' : '') +
-                (isAdmin ? (
-                  '<div class="card-footer-admin">' +
-                    '<button type="button" class="mini-btn" data-edit="' + escHtml(r.id) + '">编辑</button>' +
-                    '<button type="button" class="mini-btn danger" data-del="' + escHtml(r.id) + '">删除</button>' +
-                  '</div>'
-                ) : '') +
-              '</div>' +
-            '</article>'
-          );
-        }).join('');
-
-        grid.querySelectorAll('.room-card').forEach(function (card) {
-          var id = card.dataset.id;
-          var img = card.querySelector('img');
-          var ph = card.querySelector('.media-placeholder');
-          loadDriveImage(img, img.dataset.cover, 900, ph);
-
-          card.addEventListener('click', function (e) {
-            if (e.target.closest('button')) return;
-            openDetailModal(id);
-          });
-        });
-        grid.querySelectorAll('[data-fav]').forEach(function (btn) {
-          btn.addEventListener('click', function (e) {
-            e.stopPropagation();
-            toggleFav(btn.dataset.fav);
-          });
-        });
-        grid.querySelectorAll('[data-edit]').forEach(function (btn) {
-          btn.addEventListener('click', function (e) {
-            e.stopPropagation();
-            var room = state.rooms.find(function (x) { return x.id === btn.dataset.edit; });
-            if (room) openEditModal(room);
-          });
-        });
-        grid.querySelectorAll('[data-del]').forEach(function (btn) {
-          btn.addEventListener('click', function (e) {
-            e.stopPropagation();
-            var room = state.rooms.find(function (x) { return x.id === btn.dataset.del; });
-            if (room) confirmDeleteRoom(room);
-          });
-        });
-      }
-
-      // ================= 房间详情弹窗 =================
-      function openDetailModal(roomId) {
-        var room = state.rooms.find(function (x) { return x.id === roomId; });
-        if (!room) return;
-        state.detailRoom = room;
-        state.detailImages = [];
-        state.detailPdfs = [];
-        state.activeSlideIdx = 0;
-
-        renderDetailHeader();
-        $('detailModal').classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
-
-        // 先放加载态轮播
-        $('carouselTrack').innerHTML =
-          '<div class="carousel-slide"><div class="media-placeholder" id="detailMainPh">正在同步照片与 PDF…</div><img id="detailCoverPreview" style="opacity:0;" /></div>';
-        if (room.coverFileId) {
-          loadDriveImage($('detailCoverPreview'), room.coverFileId, 1200, $('detailMainPh'));
-        }
-        $('thumbStrip').classList.add('hidden');
-        $('carouselCounter').classList.add('hidden');
-        $('carouselZoomHint').classList.add('hidden');
-        $('slideSubTag').classList.add('hidden');
-        $('detailPdfSection').classList.add('hidden');
-
-        loadRoomMedia(room.id, false);
-      }
-
-      function renderDetailHeader() {
-        var r = state.detailRoom;
-        if (!r) return;
-        $('detailHeaderTitle').textContent = r.name;
-        $('detailTitle').textContent = r.name;
-        updateDetailFavBtn();
-
-        var metaHtml = '';
-        if (r.zone) metaHtml += '<span class="zone-tag">' + escHtml(r.zone) + '</span>';
-        if (r.photoCount > 0) metaHtml += '<span style="font-size:12.5px;color:var(--ink-muted);">共 ' + r.photoCount + ' 张照片</span>';
-        if (r.pdfCount > 0) metaHtml += '<span style="font-size:12.5px;color:var(--pdf-red);font-weight:600;">' + r.pdfCount + ' 份 PDF</span>';
-        $('detailMetaRow').innerHTML = metaHtml;
-
-        $('detailDescSection').classList.toggle('hidden', !r.desc);
-        $('detailDescText').textContent = r.desc || '';
-        $('detailNoteSection').classList.toggle('hidden', !r.note);
-        $('detailNoteText').textContent = r.note || '';
-
-        $('btnEditFromDetail').classList.toggle('hidden', state.role !== 'admin');
-        $('detailSyncText').textContent = r.driveFolderId
-          ? (r.lastSyncedAt ? 'Drive 上次同步：' + formatTime(r.lastSyncedAt) : '已关联 Google Drive')
-          : '云端手动上传资料';
-      }
-
-      function loadRoomMedia(roomId, forceRefresh) {
-        $('detailRefreshBtn').disabled = true;
-        $('detailRefreshBtn').textContent = '↻ 同步中…';
-        apiPost('getRoomMedia', { roomId: roomId, forceRefresh: forceRefresh })
-          .then(function (res) {
-            if (!state.detailRoom || state.detailRoom.id !== roomId) return;
-            if (!res.ok) {
-              showToast(res.error || '加载房间资料失败');
-              return;
-            }
-            if (res.room) {
-              state.detailRoom = res.room;
-              // 同步更新首页摘要
-              var idx = state.rooms.findIndex(function (x) { return x.id === roomId; });
-              if (idx !== -1) {
-                state.rooms[idx] = res.room;
-                localStorage.setItem(LS_KEYS.ROOMS, JSON.stringify(state.rooms));
-                renderRooms();
-              }
-            }
-            state.detailImages = res.images || [];
-            state.detailPdfs = res.pdfs || [];
-            renderDetailHeader();
-            renderCarousel();
-            renderPdfList();
-
-            if (res.syncWarning) showToast(res.syncWarning, 3400);
-            else if (forceRefresh && res.syncedNow) showToast('已从 Google Drive 更新至最新资料');
-            else if (res.truncated) showToast('文件夹内容较多，已载入前 250 个文件', 3200);
-          })
-          .catch(function (err) {
-            showToast('同步失败：' + (err.message || err));
-          })
-          .finally(function () {
-            $('detailRefreshBtn').disabled = false;
-            $('detailRefreshBtn').textContent = '↻ 刷新最新照片与 PDF';
-          });
-      }
-
-      function renderCarousel() {
-        var imgs = state.detailImages;
-        var track = $('carouselTrack');
-        var strip = $('thumbStrip');
-
-        if (imgs.length === 0) {
-          track.innerHTML = '<div class="carousel-slide"><div class="media-placeholder static" style="color:#BFB4A5;background:#1A1713;">暂无照片</div></div>';
-          strip.classList.add('hidden');
-          $('carouselCounter').classList.add('hidden');
-          $('carouselZoomHint').classList.add('hidden');
-          $('slideSubTag').classList.add('hidden');
-          $('carouselPrev').classList.add('hidden');
-          $('carouselNext').classList.add('hidden');
-          return;
-        }
-
-        track.innerHTML = imgs.map(function (im, i) {
-          return (
-            '<div class="carousel-slide" data-idx="' + i + '">' +
-              '<div class="media-placeholder" style="background:#24201B;color:#B5A998;">加载中…</div>' +
-              '<img alt="' + escHtml(im.n) + '" style="opacity:0;" />' +
-            '</div>'
-          );
-        }).join('');
-
-        track.querySelectorAll('.carousel-slide').forEach(function (slide) {
-          var i = Number(slide.dataset.idx);
-          var img = slide.querySelector('img');
-          var ph = slide.querySelector('.media-placeholder');
-          loadDriveImage(img, imgs[i].i, 1400, ph);
-          slide.addEventListener('click', function () {
-            openLightbox(i);
-          });
-        });
-
-        $('carouselCounter').classList.remove('hidden');
-        $('carouselZoomHint').classList.remove('hidden');
-        $('carouselPrev').classList.toggle('hidden', imgs.length <= 1);
-        $('carouselNext').classList.toggle('hidden', imgs.length <= 1);
-
-        if (imgs.length > 1) {
-          strip.classList.remove('hidden');
-          strip.innerHTML = imgs.map(function (im, i) {
-            return '<button type="button" class="thumb-item ' + (i === 0 ? 'active' : '') + '" data-idx="' + i + '"><img alt="" style="opacity:0;" /></button>';
-          }).join('');
-          strip.querySelectorAll('.thumb-item').forEach(function (btn) {
-            var i = Number(btn.dataset.idx);
-            loadDriveImage(btn.querySelector('img'), imgs[i].i, 240, null);
-            btn.addEventListener('click', function () {
-              scrollToSlide(i);
-            });
-          });
-        } else {
-          strip.classList.add('hidden');
-        }
-
-        updateCarouselUi(0);
-      }
-
-      function scrollToSlide(i) {
-        var track = $('carouselTrack');
-        var slides = track.children;
-        if (!slides[i]) return;
-        track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
-        updateCarouselUi(i);
-      }
-
-      function updateCarouselUi(idx) {
-        var imgs = state.detailImages;
-        if (imgs.length === 0) return;
-        idx = Math.max(0, Math.min(imgs.length - 1, idx));
-        state.activeSlideIdx = idx;
-        $('carouselCounter').textContent = (idx + 1) + ' / ' + imgs.length;
-
-        var sub = imgs[idx].p || '';
-        if (sub) {
-          $('slideSubTag').textContent = sub;
-          $('slideSubTag').classList.remove('hidden');
-        } else {
-          $('slideSubTag').classList.add('hidden');
-        }
-        $('thumbStrip').querySelectorAll('.thumb-item').forEach(function (t, i) {
-          t.classList.toggle('active', i === idx);
-        });
-      }
-
-      function renderPdfList() {
-        var pdfs = state.detailPdfs;
-        var sec = $('detailPdfSection');
-        if (pdfs.length === 0) {
-          sec.classList.add('hidden');
-          return;
-        }
-        sec.classList.remove('hidden');
-        $('detailPdfList').innerHTML = pdfs.map(function (p, i) {
-          var subParts = [];
-          if (p.p) subParts.push(p.p);
-          if (p.s) subParts.push(formatSize(p.s));
-          return (
-            '<div class="pdf-item" data-idx="' + i + '">' +
-              '<div class="pdf-icon-box">PDF</div>' +
-              '<div class="pdf-info">' +
-                '<div class="pdf-name">' + escHtml(p.n) + '</div>' +
-                '<div class="pdf-sub">' + escHtml(subParts.join(' · ') || '点击直接预览') + '</div>' +
-              '</div>' +
-              '<span class="pdf-open-pill">预览</span>' +
-            '</div>'
-          );
-        }).join('');
-
-        $('detailPdfList').querySelectorAll('.pdf-item').forEach(function (row) {
-          row.addEventListener('click', function () {
-            openPdfViewer(pdfs[Number(row.dataset.idx)]);
-          });
-        });
-      }
-
-      function closeDetailModal() {
-        $('detailModal').classList.add('hidden');
-        document.body.style.overflow = '';
-        state.detailRoom = null;
-      }
-
-      function copyRoomIntro() {
-        var r = state.detailRoom;
-        if (!r) return;
-        var lines = ['【' + r.name + '】'];
-        if (r.zone) lines.push('区域/馆别：' + r.zone);
-        if (r.desc) lines.push('\n设计说明：\n' + r.desc);
-        if (r.note) lines.push('\n位置备注：' + r.note);
-        if (state.detailImages.length || state.detailPdfs.length) {
-          lines.push('\n资料：' + state.detailImages.length + ' 张实拍照片' + (state.detailPdfs.length ? '、' + state.detailPdfs.length + ' 份 PDF' : ''));
-        }
-        var text = lines.join('\n');
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () {
-            showToast('已复制简介，可直接粘贴到 WhatsApp');
-          }).catch(function () { fallbackCopy(text); });
-        } else {
-          fallbackCopy(text);
-        }
-      }
-
-      function fallbackCopy(text) {
-        var ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); showToast('已复制简介，可直接粘贴到 WhatsApp'); }
-        catch (e) { showToast('复制失败，请长按手动复制'); }
-        document.body.removeChild(ta);
-      }
-
-      // ================= 全屏图片灯箱（双指缩放 + 双击 + 拖动 + 左右滑） =================
-      function openLightbox(idx) {
-        if (state.detailImages.length === 0) return;
-        state.lbIndex = idx;
-        $('lightbox').classList.remove('hidden');
-        showLightboxImage();
-      }
-      function closeLightbox() {
-        $('lightbox').classList.add('hidden');
-        resetLbTransform();
-      }
-      function resetLbTransform() {
-        state.lbScale = 1;
-        state.lbTx = 0;
-        state.lbTy = 0;
-        applyLbTransform(true);
-      }
-      function applyLbTransform(smooth) {
-        var img = $('lbImg');
-        img.style.transition = smooth ? 'transform 0.2s ease' : 'none';
-        img.style.transform = 'translate(' + state.lbTx + 'px, ' + state.lbTy + 'px) scale(' + state.lbScale + ')';
-      }
-      function showLightboxImage() {
-        var imgs = state.detailImages;
-        var item = imgs[state.lbIndex];
-        if (!item) return;
-        resetLbTransform();
-        $('lbCount').textContent = (state.lbIndex + 1) + ' / ' + imgs.length;
-        $('lbName').textContent = (item.p ? item.p + ' · ' : '') + item.n;
-        $('lbPrevBtn').classList.toggle('hidden', imgs.length <= 1);
-        $('lbNextBtn').classList.toggle('hidden', imgs.length <= 1);
-        loadDriveImage($('lbImg'), item.i, 2000, null);
-      }
-      function lbStep(delta) {
-        var len = state.detailImages.length;
-        if (len <= 1) return;
-        state.lbIndex = (state.lbIndex + delta + len) % len;
-        showLightboxImage();
-      }
-      function downloadCurrentLbImage() {
-        var item = state.detailImages[state.lbIndex];
-        if (!item) return;
-        showToast('正在准备图片…');
-        fetchImageDataUrlQueued(item.i).then(function (dataUrl) {
-          var a = document.createElement('a');
-          a.href = dataUrl;
-          a.download = item.n || 'room-photo.jpg';
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          showToast('已开始保存图片');
-        }).catch(function () {
-          window.open(driveFileViewUrl(item.i), '_blank', 'noopener');
-        });
-      }
-
-      // 触摸手势绑定
-      (function bindLbGestures() {
-        var stage = $('lbStage');
-        var startDist = 0, startScale = 1;
-        var startX = 0, startY = 0, startTx = 0, startTy = 0;
-        var moved = false, lastTap = 0;
-
-        function dist(t1, t2) {
-          var dx = t1.clientX - t2.clientX;
-          var dy = t1.clientY - t2.clientY;
-          return Math.hypot(dx, dy);
-        }
-
-        stage.addEventListener('touchstart', function (e) {
-          if (e.target.closest('button')) return;
-          moved = false;
-          if (e.touches.length === 2) {
-            startDist = dist(e.touches[0], e.touches[1]);
-            startScale = state.lbScale;
-          } else if (e.touches.length === 1) {
-            startX = e.touches[0].clientX;
-            startY = e.touches[0].clientY;
-            startTx = state.lbTx;
-            startTy = state.lbTy;
-          }
-        }, { passive: true });
-
-        stage.addEventListener('touchmove', function (e) {
-          if (e.target.closest('button')) return;
-          e.preventDefault();
-          moved = true;
-          if (e.touches.length === 2 && startDist > 0) {
-            var next = startScale * (dist(e.touches[0], e.touches[1]) / startDist);
-            state.lbScale = Math.max(1, Math.min(4, next));
-            if (state.lbScale <= 1.02) { state.lbTx = 0; state.lbTy = 0; }
-            applyLbTransform(false);
-          } else if (e.touches.length === 1) {
-            var dx = e.touches[0].clientX - startX;
-            var dy = e.touches[0].clientY - startY;
-            if (state.lbScale > 1.05) {
-              var maxX = stage.clientWidth * (state.lbScale - 1) * 0.6;
-              var maxY = stage.clientHeight * (state.lbScale - 1) * 0.6;
-              state.lbTx = Math.max(-maxX, Math.min(maxX, startTx + dx));
-              state.lbTy = Math.max(-maxY, Math.min(maxY, startTy + dy));
-              applyLbTransform(false);
-            }
-          }
-        }, { passive: false });
-
-        stage.addEventListener('touchend', function (e) {
-          if (e.target.closest('button')) return;
-          if (e.touches.length > 0) return;
-          var endX = e.changedTouches[0].clientX;
-          var dx = endX - startX;
-
-          if (!moved) {
-            var now = Date.now();
-            if (now - lastTap < 280) {
-              if (state.lbScale > 1.1) {
-                resetLbTransform();
-              } else {
-                state.lbScale = 2.2;
-                state.lbTx = 0;
-                state.lbTy = 0;
-                applyLbTransform(true);
-              }
-            }
-            lastTap = now;
-            return;
-          }
-          if (state.lbScale <= 1.05 && Math.abs(dx) > 55) {
-            lbStep(dx < 0 ? 1 : -1);
-          }
-        }, { passive: true });
-
-        // 桌面端双击缩放
-        stage.addEventListener('dblclick', function (e) {
-          if (e.target.closest('button')) return;
-          if (state.lbScale > 1.1) resetLbTransform();
-          else { state.lbScale = 2.2; applyLbTransform(true); }
-        });
-      })();
-
-      // ================= 全屏 PDF 预览器（内嵌预览 + 代理 PDF.js 双模式） =================
-      function ensurePdfJs() {
-        if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
-        if (pdfjsLoadingPromise) return pdfjsLoadingPromise;
-        pdfjsLoadingPromise = new Promise(function (resolve, reject) {
-          var s = document.createElement('script');
-          s.src = PDFJS_CDN;
-          s.onload = function () {
-            window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_CDN;
-            resolve(window.pdfjsLib);
-          };
-          s.onerror = function () {
-            pdfjsLoadingPromise = null;
-            reject(new Error('无法加载 PDF 渲染组件，请检查网络。'));
-          };
-          document.head.appendChild(s);
-        });
-        return pdfjsLoadingPromise;
-      }
-
-      function openPdfViewer(file) {
-        state.pdfFile = file;
-        state.pdfRenderToken++;
-        $('pdfViewerTitle').textContent = file.n || 'PDF 预览';
-        $('pdfExternalLink').href = driveFileViewUrl(file.i);
-        $('pdfViewer').classList.remove('hidden');
-        switchPdfMode('iframe');
-      }
-
-      function closePdfViewer() {
-        state.pdfRenderToken++;
-        $('pdfViewer').classList.add('hidden');
-        $('pdfIframe').src = 'about:blank';
-        $('pdfProxyContainer').innerHTML = '';
-        if (state.pdfDoc) {
-          try { state.pdfDoc.destroy(); } catch (e) {}
-          state.pdfDoc = null;
-        }
-        state.pdfFile = null;
-      }
-
-      function switchPdfMode(mode) {
-        if (!state.pdfFile) return;
-        state.pdfMode = mode;
-        state.pdfRenderToken++;
-        $('pdfTabIframe').classList.toggle('active', mode === 'iframe');
-        $('pdfTabProxy').classList.toggle('active', mode === 'proxy');
-        $('pdfIframe').classList.toggle('hidden', mode !== 'iframe');
-        $('pdfProxyContainer').classList.toggle('hidden', mode !== 'proxy');
-        $('pdfZoomControls').classList.toggle('hidden', mode !== 'proxy');
-
-        if (mode === 'iframe') {
-          $('pdfViewerTip').innerHTML = '<span>若上方显示「需要权限」或空白，请点右上「代理直看」免登录直接浏览。</span>';
-          $('pdfIframe').src = drivePdfPreviewUrl(state.pdfFile.i);
-        } else {
-          $('pdfViewerTip').innerHTML = '<span>代理直看模式 · 无需登录 Google 账号即可翻页与缩放。</span>';
-          loadPdfViaProxy(state.pdfFile);
-        }
-      }
-
-      function loadPdfViaProxy(file) {
-        var token = state.pdfRenderToken;
-        var wrap = $('pdfProxyContainer');
-        wrap.innerHTML = '<div style="color:#E7DFD3;padding:40px 20px;text-align:center;font-size:14px;"><div class="spin" style="font-size:20px;margin-bottom:10px;">↻</div><div>正在通过云端代理加载 PDF…</div></div>';
-        $('pdfPageInfo').textContent = '加载中';
-
-        Promise.all([
-          ensurePdfJs(),
-          apiPost('getFileBase64', { fileId: file.i, kind: 'pdf' })
-        ]).then(function (pair) {
-          if (token !== state.pdfRenderToken) return;
-          var pdfjsLib = pair[0];
-          var res = pair[1];
-          if (!res.ok || !res.base64) {
-            throw new Error(res.error || '无法读取 PDF 文件。');
-          }
-          var binStr = atob(res.base64);
-          var len = binStr.length;
-          var bytes = new Uint8Array(len);
-          for (var i = 0; i < len; i++) bytes[i] = binStr.charCodeAt(i);
-          return pdfjsLib.getDocument({ data: bytes }).promise;
-        }).then(function (doc) {
-          if (!doc || token !== state.pdfRenderToken) return;
-          if (state.pdfDoc) {
-            try { state.pdfDoc.destroy(); } catch (e) {}
-          }
-          state.pdfDoc = doc;
-          state.pdfScale = 1;
-          $('pdfZoomText').textContent = '100%';
-          $('pdfPageInfo').textContent = '共 ' + doc.numPages + ' 页';
-          return renderAllPdfPages(token);
-        }).catch(function (err) {
-          if (token !== state.pdfRenderToken) return;
-          wrap.innerHTML = '<div style="color:#FFD2CC;padding:36px 20px;text-align:center;font-size:13.5px;line-height:1.7;">代理加载失败：' + escHtml(err.message || err) + '<br/><br/>请尝试切回「内嵌预览」或点右上「外链」。</div>';
-          $('pdfPageInfo').textContent = '失败';
-        });
-      }
-
-      function renderAllPdfPages(token) {
-        var doc = state.pdfDoc;
-        if (!doc) return Promise.resolve();
-        var wrap = $('pdfProxyContainer');
-        wrap.innerHTML = '';
-        var availW = Math.max(280, $('pdfViewerBody').clientWidth - 24);
-        var dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-        var chain = Promise.resolve();
-        for (var p = 1; p <= doc.numPages; p++) {
-          (function (pageNum) {
-            chain = chain.then(function () {
-              if (token !== state.pdfRenderToken) return;
-              return doc.getPage(pageNum).then(function (page) {
-                if (token !== state.pdfRenderToken) return;
-                var vp1 = page.getViewport({ scale: 1 });
-                var fitScale = availW / vp1.width;
-                var viewScale = fitScale * state.pdfScale;
-                var vp = page.getViewport({ scale: viewScale });
-
-                var canvas = document.createElement('canvas');
-                canvas.className = 'pdf-page-canvas';
-                canvas.width = Math.floor(vp.width * dpr);
-                canvas.height = Math.floor(vp.height * dpr);
-                canvas.style.width = Math.floor(vp.width) + 'px';
-                canvas.style.height = Math.floor(vp.height) + 'px';
-                wrap.appendChild(canvas);
-
-                var ctx = canvas.getContext('2d');
-                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-                return page.render({ canvasContext: ctx, viewport: vp }).promise;
-              });
-            });
-          })(p);
-        }
-        return chain;
-      }
-
-      // ================= 管理员新增 / 编辑房间弹窗 =================
-      function openEditModal(room) {
-        if (state.role !== 'admin') return;
-        state.editingRoom = room || null;
-        state.editingImages = [];
-        state.editingPdfs = [];
-        state.editingDriveFolderId = room ? (room.driveFolderId || '') : '';
-        state.editingCoverFileId = room ? (room.coverFileId || '') : '';
-        state.pendingLocalFiles.forEach(function (f) { if (f.previewUrl) URL.revokeObjectURL(f.previewUrl); });
-        state.pendingLocalFiles = [];
-
-        $('editModalTitle').textContent = room ? '编辑房间' : '新增房间';
-        $('fName').value = room ? (room.name || '') : '';
-        $('fZone').value = room ? (room.zone || '') : '';
-        $('fDesc').value = room ? (room.desc || '') : '';
-        $('fNote').value = room ? (room.note || '') : '';
-        $('fDriveUrl').value = room && room.driveFolderId ? room.driveFolderId : '';
-        $('fIncludeSub').checked = room ? room.includeSubfolders !== false : true;
-        $('drivePreviewStatus').innerHTML = '';
-
-        var hasDrive = Boolean(state.editingDriveFolderId);
-        $('drivePanel').classList.toggle('hidden', !hasDrive);
-        $('btnUnlinkDrive').classList.toggle('hidden', !hasDrive);
-        $('toggleDrivePanelLabel').textContent = hasDrive
-          ? '已关联 Google Drive 文件夹（点击管理 / 更换）'
-          : '连接 Google Drive 文件夹自动同步';
-
-        $('pendingWrap').classList.add('hidden');
-        $('pendingGrid').innerHTML = '';
-        $('editDeleteWrap').classList.toggle('hidden', !room);
-        $('existingMediaWrap').classList.add('hidden');
-        $('existingMediaGrid').innerHTML = '';
-
-        $('editModal').classList.remove('hidden');
-
-        if (room) {
-          $('existingMediaWrap').classList.remove('hidden');
-          $('existingMediaTitle').textContent = '正在读取已保存文件…';
-          apiPost('getRoomMedia', { roomId: room.id, forceRefresh: false }).then(function (res) {
-            if (!res.ok) return;
-            state.editingImages = res.images || [];
-            state.editingPdfs = res.pdfs || [];
-            renderExistingMediaGrid();
-          });
-        }
-      }
-
-      function closeEditModal() {
-        $('editModal').classList.add('hidden');
-        state.pendingLocalFiles.forEach(function (f) { if (f.previewUrl) URL.revokeObjectURL(f.previewUrl); });
-        state.pendingLocalFiles = [];
-        state.editingRoom = null;
-      }
-
-      function compressImageFile(file) {
-        return new Promise(function (resolve, reject) {
-          var img = new Image();
-          var objUrl = URL.createObjectURL(file);
-          img.onload = function () {
-            URL.revokeObjectURL(objUrl);
-            var maxSide = 1600;
-            var w = img.naturalWidth;
-            var h = img.naturalHeight;
-            if (w > maxSide || h > maxSide) {
-              var ratio = Math.min(maxSide / w, maxSide / h);
-              w = Math.round(w * ratio);
-              h = Math.round(h * ratio);
-            }
-            var canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
-            var ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, w, h);
-            var outMime = 'image/jpeg';
-            var dataUrl = canvas.toDataURL(outMime, 0.85);
-            var b64 = dataUrl.split(',')[1];
-            var outName = file.name.replace(/\.[^.]+$/, '') + '.jpg';
-            resolve({ base64: b64, mime: outMime, name: outName, previewUrl: dataUrl });
-          };
-          img.onerror = function () {
-            URL.revokeObjectURL(objUrl);
-            reject(new Error('无法解析图片：' + file.name));
-          };
-          img.src = objUrl;
-        });
-      }
-
-      function readFileAsBase64(file) {
-        return new Promise(function (resolve, reject) {
-          var r = new FileReader();
-          r.onload = function () {
-            resolve(String(r.result || '').split(',')[1] || '');
-          };
-          r.onerror = function () { reject(new Error('读取文件失败：' + file.name)); };
-          r.readAsDataURL(file);
-        });
-      }
-
-      function handleLocalFilesSelected(fileList) {
-        var files = Array.from(fileList || []);
-        if (!files.length) return;
-        showToast('正在处理 ' + files.length + ' 个文件…');
-
-        var jobs = files.map(function (file) {
-          var isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
-          if (isPdf) {
-            if (file.size > 10 * 1024 * 1024) {
-              showToast('PDF「' + file.name + '」超过 10MB，已跳过');
-              return Promise.resolve(null);
-            }
-            return readFileAsBase64(file).then(function (b64) {
-              return { name: file.name, mime: 'application/pdf', kind: 'pdf', base64: b64, previewUrl: '' };
-            });
-          } else {
-            return compressImageFile(file).then(function (res) {
-              return { name: res.name, mime: res.mime, kind: 'img', base64: res.base64, previewUrl: res.previewUrl };
-            }).catch(function () {
-              showToast('无法处理图片：' + file.name);
-              return null;
-            });
-          }
-        });
-
-        Promise.all(jobs).then(function (results) {
-          results.forEach(function (item) {
-            if (item) state.pendingLocalFiles.push(item);
-          });
-          renderPendingFiles();
-        });
-      }
-
-      function renderPendingFiles() {
-        var list = state.pendingLocalFiles;
-        $('pendingWrap').classList.toggle('hidden', list.length === 0);
-        $('pendingGrid').innerHTML = list.map(function (f, idx) {
-          var inner = f.kind === 'pdf'
-            ? '<div class="tile-pdf"><span style="font-size:15px;">PDF</span><span style="overflow:hidden;text-overflow:ellipsis;max-width:100%;white-space:nowrap;">' + escHtml(f.name) + '</span></div>'
-            : '<img src="' + f.previewUrl + '" alt="" />';
-          return (
-            '<div class="media-tile">' +
-              inner +
-              '<div class="tile-actions" style="justify-content:flex-end;">' +
-                '<button type="button" class="tile-btn del" data-pdel="' + idx + '">移除</button>' +
-              '</div>' +
-            '</div>'
-          );
-        }).join('');
-        $('pendingGrid').querySelectorAll('[data-pdel]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            state.pendingLocalFiles.splice(Number(btn.dataset.pdel), 1);
-            renderPendingFiles();
-          });
-        });
-      }
-
-      function renderExistingMediaGrid() {
-        var imgs = state.editingImages;
-        var pdfs = state.editingPdfs;
-        var all = imgs.concat(pdfs);
-        var wrap = $('existingMediaWrap');
-        if (all.length === 0) {
-          wrap.classList.add('hidden');
-          return;
-        }
-        wrap.classList.remove('hidden');
-        $('existingMediaTitle').textContent = '已保存的文件（' + imgs.length + ' 图 / ' + pdfs.length + ' PDF）';
-        $('existingMediaGrid').innerHTML = all.map(function (f) {
-          var isCover = f.t !== 'pdf' && state.editingCoverFileId === f.i;
-          var isManual = f.p === '手动上传';
-          var inner = f.t === 'pdf'
-            ? '<div class="tile-pdf"><span style="font-size:15px;">PDF</span><span style="overflow:hidden;text-overflow:ellipsis;max-width:100%;white-space:nowrap;">' + escHtml(f.n) + '</span></div>'
-            : '<img data-mid="' + escHtml(f.i) + '" style="opacity:0;" alt="" />';
-          return (
-            '<div class="media-tile ' + (isCover ? 'cover' : '') + '">' +
-              inner +
-              (isCover ? '<span class="tile-cover-tag">封面</span>' : '') +
-              '<div class="tile-actions">' +
-                (f.t !== 'pdf' ? '<button type="button" class="tile-btn" data-setcover="' + escHtml(f.i) + '">封面</button>' : '<span></span>') +
-                (isManual ? '<button type="button" class="tile-btn del" data-delmanual="' + escHtml(f.i) + '">删</button>' : '') +
-              '</div>' +
-            '</div>'
-          );
-        }).join('');
-
-        $('existingMediaGrid').querySelectorAll('img[data-mid]').forEach(function (img) {
-          loadDriveImage(img, img.dataset.mid, 320, null);
-        });
-        $('existingMediaGrid').querySelectorAll('[data-setcover]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            var fid = btn.dataset.setcover;
-            state.editingCoverFileId = fid;
-            if (state.editingRoom) {
-              apiPost('setRoomCover', { roomId: state.editingRoom.id, coverFileId: fid });
-            }
-            renderExistingMediaGrid();
-            showToast('已切换封面图');
-          });
-        });
-        $('existingMediaGrid').querySelectorAll('[data-delmanual]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            var fid = btn.dataset.delmanual;
-            askConfirm('移除文件', '确定从云端删除这个手动上传的文件吗？', '确定删除', true, function () {
-              apiPost('deleteRoomManualFile', { roomId: state.editingRoom.id, fileId: fid }).then(function (res) {
-                if (!res.ok) return showToast(res.error || '删除失败');
-                state.editingImages = state.editingImages.filter(function (x) { return x.i !== fid; });
-                state.editingPdfs = state.editingPdfs.filter(function (x) { return x.i !== fid; });
-                if (state.editingCoverFileId === fid) state.editingCoverFileId = '';
-                renderExistingMediaGrid();
-                showToast('已删除');
-              });
-            });
-          });
-        });
-      }
-
-      function previewDriveFolder() {
-        var url = $('fDriveUrl').value.trim();
-        var includeSub = $('fIncludeSub').checked;
-        if (!url) {
-          $('drivePreviewStatus').innerHTML = '<div class="drive-result-box err">请先粘贴 Google Drive 文件夹链接或 ID。</div>';
-          return;
-        }
-        var btn = $('btnPreviewDrive');
-        btn.disabled = true;
-        btn.textContent = '正在扫描文件夹…';
-        $('drivePreviewStatus').innerHTML = '';
-
-        apiPost('previewDriveFolder', { folderInput: url, includeSubfolders: includeSub })
-          .then(function (res) {
-            if (!res.ok) {
-              $('drivePreviewStatus').innerHTML = '<div class="drive-result-box err">' + escHtml(res.error || '读取失败') + '</div>';
-              return;
-            }
-            state.editingDriveFolderId = res.folderId;
-            $('btnUnlinkDrive').classList.remove('hidden');
-            $('toggleDrivePanelLabel').textContent = '已读取：' + res.folderName;
-            if (!$('fName').value.trim() && res.folderName) {
-              $('fName').value = res.folderName;
-            }
-            var extra = res.truncated ? '（内容较多，仅载入前 250 个）' : '';
-            $('drivePreviewStatus').innerHTML =
-              '<div class="drive-result-box">✓ 已读取「<strong>' + escHtml(res.folderName) + '</strong>」<br/>共找到 <strong>' + res.photoCount + ' 张照片</strong>、<strong>' + res.pdfCount + ' 份 PDF</strong>' + extra + '，点击下方保存即可同步给全团队。</div>';
-          })
-          .catch(function (err) {
-            $('drivePreviewStatus').innerHTML = '<div class="drive-result-box err">连接失败：' + escHtml(err.message || err) + '</div>';
-          })
-          .finally(function () {
-            btn.disabled = false;
-            btn.textContent = '读取并预览文件夹';
-          });
-      }
-
-      function saveRoomFromModal() {
-        var name = $('fName').value.trim();
-        if (!name) {
-          showToast('请先填写房间名称');
-          $('fName').focus();
-          return;
-        }
-
-        var btn = $('editSaveBtn');
-        btn.disabled = true;
-        btn.textContent = '正在保存…';
-
-        var driveUrlVal = $('fDriveUrl').value.trim();
-        var roomPayload = {
-          id: state.editingRoom ? state.editingRoom.id : '',
-          name: name,
-          zone: $('fZone').value.trim(),
-          desc: $('fDesc').value.trim(),
-          note: $('fNote').value.trim(),
-          driveFolderId: state.editingDriveFolderId,
-          driveFolderInput: driveUrlVal,
-          includeSubfolders: $('fIncludeSub').checked,
-          coverFileId: state.editingCoverFileId
-        };
-
-        // 如果管理员清空了链接输入框且未读取，则视为解除关联
-        if (!driveUrlVal && !state.editingDriveFolderId) {
-          roomPayload.driveFolderId = '';
-          roomPayload.driveFolderInput = '';
-        }
-
-        apiPost('saveRoom', { room: roomPayload })
-          .then(function (res) {
-            if (!res.ok) throw new Error(res.error || '保存失败');
-            var savedRoom = res.room;
-            var queue = state.pendingLocalFiles.slice();
-            if (queue.length === 0) return savedRoom;
-
-            // 顺序上传本地手机照片 / PDF 到云端专属目录
-            var chain = Promise.resolve();
-            queue.forEach(function (f, i) {
-              chain = chain.then(function () {
-                btn.textContent = '正在上传 ' + (i + 1) + ' / ' + queue.length + '…';
-                return apiPost('uploadRoomFile', {
-                  roomId: savedRoom.id,
-                  fileName: f.name,
-                  mimeType: f.mime,
-                  base64: f.base64
-                }).then(function (ur) {
-                  if (!ur.ok) showToast('上传「' + f.name + '」失败：' + ur.error);
-                  else if (ur.room) savedRoom = ur.room;
-                });
-              });
-            });
-            return chain.then(function () { return savedRoom; });
-          })
-          .then(function (savedRoom) {
-            var wasDetailOpen = state.detailRoom && state.detailRoom.id === savedRoom.id;
-            closeEditModal();
-            showToast('房间已保存并同步给团队');
-            return fetchRooms(false).then(function () {
-              if (wasDetailOpen) {
-                state.detailRoom = savedRoom;
-                loadRoomMedia(savedRoom.id, false);
-              }
-            });
-          })
-          .catch(function (err) {
-            showToast('保存失败：' + (err.message || err), 3400);
-          })
-          .finally(function () {
-            btn.disabled = false;
-            btn.textContent = '保存并同步给团队';
-          });
-      }
-
-      function confirmDeleteRoom(room) {
-        askConfirm(
-          '删除房间',
-          '确定要从图库中删除「' + room.name + '」吗？（放心，Google Drive 里的原始照片和 PDF 不会被删除。）',
-          '确定删除',
-          true,
-          function () {
-            apiPost('deleteRoom', { roomId: room.id }).then(function (res) {
-              if (!res.ok) return showToast(res.error || '删除失败');
-              state.rooms = state.rooms.filter(function (x) { return x.id !== room.id; });
-              localStorage.setItem(LS_KEYS.ROOMS, JSON.stringify(state.rooms));
-              closeEditModal();
-              if (state.detailRoom && state.detailRoom.id === room.id) closeDetailModal();
-              renderZoneChips();
-              renderRooms();
-              showToast('已删除房间');
-            });
-          }
+            '</div>' +
+          '</article>'
         );
+      }).join('');
+
+      Array.prototype.forEach.call($('roomGrid').querySelectorAll('.room-card'), function (card) {
+        card.addEventListener('click', function () {
+          openRoom(card.getAttribute('data-room-id'));
+        });
+      });
+
+      list.forEach(function (r) {
+        if (r.coverFileId) {
+          loadImageInto('cov_' + r.id, r.coverFileId, true);
+        }
+      });
+    }
+
+    async function fetchFileDataUrl(fileId) {
+      if (state.thumbCache[fileId]) return state.thumbCache[fileId];
+      var data = await apiPost('getFileBase64', { fileId: fileId });
+      var url = 'data:' + data.mimeType + ';base64,' + data.base64;
+      state.thumbCache[fileId] = url;
+      return url;
+    }
+
+    async function loadImageInto(imgId, fileId, hidePlaceholder) {
+      var img = $(imgId);
+      if (!img) return;
+      try {
+        var url = await fetchFileDataUrl(fileId);
+        img.src = url;
+        if (hidePlaceholder && img.nextElementSibling) {
+          img.nextElementSibling.classList.add('hidden');
+        }
+      } catch (e) {
+        if (hidePlaceholder && img.nextElementSibling) {
+          img.nextElementSibling.textContent = '封面暂不可用';
+        }
+      }
+    }
+
+    async function openRoom(roomId, forceRefresh) {
+      state.currentRoomId = roomId;
+      $('listView').classList.add('hidden');
+      $('detailView').classList.remove('hidden');
+      $('syncWarningBox').classList.add('hidden');
+      $('imagesPanel').innerHTML = '<div class="empty-state" style="grid-column:1/-1;">正在加载厅房媒体...</div>';
+      $('pdfsPanel').innerHTML = '';
+
+      try {
+        var data = await apiPost('getRoomMedia', {
+          roomId: roomId,
+          forceRefresh: Boolean(forceRefresh)
+        });
+        state.currentRoom = data.room;
+        state.images = Array.isArray(data.images) ? data.images : [];
+        state.pdfs = Array.isArray(data.pdfs) ? data.pdfs : [];
+
+        renderRoomDetail();
+        if (data.syncWarning) {
+          $('syncWarningBox').textContent = data.syncWarning;
+          $('syncWarningBox').classList.remove('hidden');
+        }
+        if (data.truncated) {
+          showToast('该文件夹文件较多，已显示前 250 个媒体文件');
+        } else if (forceRefresh && data.syncedNow) {
+          showToast('Drive 同步完成');
+        }
+      } catch (err) {
+        showToast(err.message || '加载厅房失败');
+        $('imagesPanel').innerHTML = '<div class="empty-state" style="grid-column:1/-1;">' + escapeHtml(err.message) + '</div>';
+      }
+    }
+
+    function renderRoomDetail() {
+      var r = state.currentRoom;
+      if (!r) return;
+      $('detailTitle').textContent = r.name;
+      var parts = [];
+      if (r.zone) parts.push(r.zone);
+      if (r.desc) parts.push(r.desc);
+      if (r.lastSyncedAt) parts.push('最近同步：' + new Date(r.lastSyncedAt).toLocaleString());
+      $('detailSub').textContent = parts.join(' · ') || '未填写说明';
+
+      if (r.note) {
+        $('detailNote').textContent = r.note;
+        $('detailNote').classList.remove('hidden');
+      } else {
+        $('detailNote').classList.add('hidden');
       }
 
-      function closeAllOverlays() {
-        $('detailModal').classList.add('hidden');
-        $('editModal').classList.add('hidden');
-        $('menuModal').classList.add('hidden');
-        $('confirmModal').classList.add('hidden');
-        closeLightbox();
-        closePdfViewer();
-        document.body.style.overflow = '';
+      $('photoCountSpan').textContent = state.images.length;
+      $('pdfCountSpan').textContent = state.pdfs.length;
+      switchTab(state.activeTab);
+      renderImagesPanel();
+      renderPdfsPanel();
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      $('tabImages').classList.toggle('active', tab === 'images');
+      $('tabPdfs').classList.toggle('active', tab === 'pdfs');
+      $('imagesPanel').classList.toggle('hidden', tab !== 'images');
+      $('pdfsPanel').classList.toggle('hidden', tab !== 'pdfs');
+    }
+
+    function renderImagesPanel() {
+      if (!state.images.length) {
+        $('imagesPanel').innerHTML = '<div class="empty-state" style="grid-column:1/-1;">暂无照片。</div>';
+        return;
       }
+      var isAdmin = state.role === 'admin';
+      var coverId = (state.currentRoom && state.currentRoom.coverFileId) || '';
 
-      // ================= 事件绑定 =================
-      function bindEvents() {
-        $('togglePwdBtn').addEventListener('click', function () {
-          var inp = $('passcodeInput');
-          inp.type = inp.type === 'password' ? 'text' : 'password';
-        });
-        $('loginForm').addEventListener('submit', function (e) {
-          e.preventDefault();
-          doLogin($('passcodeInput').value);
-        });
+      $('imagesPanel').innerHTML = state.images.map(function (item, idx) {
+        var isCover = item.i === coverId;
+        var canDeleteManual = isAdmin && item.p === '手动上传';
+        return (
+          '<div class="media-card">' +
+            '<div class="media-thumb" data-lb-idx="' + idx + '">' +
+              '<img id="img_' + idx + '" alt="' + escapeHtml(item.n) + '" />' +
+              (isCover ? '<span class="cover-tag">封面</span>' : '') +
+            '</div>' +
+            '<div class="media-info">' +
+              '<div class="media-name">' + escapeHtml(item.n) + '</div>' +
+              '<div class="media-path">' + escapeHtml(item.p || '根目录') + (item.s ? ' · ' + formatSize(item.s) : '') + '</div>' +
+              (isAdmin ? (
+                '<div class="media-actions">' +
+                  (!isCover ? '<button class="btn btn-soft btn-sm set-cover-btn" data-file-id="' + escapeHtml(item.i) + '" type="button">设封面</button>' : '') +
+                  (canDeleteManual ? '<button class="btn btn-danger btn-sm del-manual-btn" data-file-id="' + escapeHtml(item.i) + '" type="button">删</button>' : '') +
+                '</div>'
+              ) : '') +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
 
-        $('btnAddRoom').addEventListener('click', function () { openEditModal(null); });
-        $('btnRefreshAll').addEventListener('click', function () { fetchRooms(false); });
-        $('btnOpenMenu').addEventListener('click', function () {
-          $('menuModal').classList.remove('hidden');
-          idbCountImages().then(function (n) {
-            $('menuCacheInfo').textContent = '当前已缓存 ' + n + ' 张图片，清除不影响云端数据';
-          });
+      Array.prototype.forEach.call($('imagesPanel').querySelectorAll('.media-thumb'), function (el) {
+        el.addEventListener('click', function () {
+          openLightbox(Number(el.getAttribute('data-lb-idx')));
         });
-        $('menuCloseBtn').addEventListener('click', function () { $('menuModal').classList.add('hidden'); });
-        $('menuModal').addEventListener('click', function (e) {
-          if (e.target === $('menuModal')) $('menuModal').classList.add('hidden');
-        });
+      });
 
-        $('menuRefreshRooms').addEventListener('click', function () {
-          $('menuModal').classList.add('hidden');
-          fetchRooms(false).then(function () { showToast('厅房清单已刷新'); });
-        });
-        $('menuSyncAllDrive').addEventListener('click', function () {
-          $('menuModal').classList.add('hidden');
-          showToast('正在批量同步所有关联文件夹，请稍候…', 4000);
-          apiPost('syncAllRooms').then(function (res) {
-            if (!res.ok) return showToast(res.error || '同步失败');
-            if (Array.isArray(res.rooms)) {
-              state.rooms = res.rooms;
-              localStorage.setItem(LS_KEYS.ROOMS, JSON.stringify(state.rooms));
-              renderZoneChips();
-              renderRooms();
-            }
-            var msg = '已完成 ' + res.syncedCount + ' 个文件夹同步';
-            if (res.remainingCount > 0) msg += '（剩余 ' + res.remainingCount + ' 个，可再点一次继续）';
-            if (res.failed && res.failed.length > 0) msg += '，失败 ' + res.failed.length + ' 个';
-            showToast(msg, 3800);
-          });
-        });
-        $('menuClearCache').addEventListener('click', function () {
-          $('menuModal').classList.add('hidden');
-          idbClearAll().then(function () {
-            showToast('已清除本地图片缓存');
-          });
-        });
-        $('menuSwitchRole').addEventListener('click', function () {
-          $('menuModal').classList.add('hidden');
-          if (state.role === 'admin') {
-            state.role = 'viewer';
-            enterApp();
-            showToast('已切回同事查看模式（刷新后恢复管理员）');
-          } else {
-            showAuthScreen('请输入管理员口令以切换管理模式。');
+      Array.prototype.forEach.call($('imagesPanel').querySelectorAll('.set-cover-btn'), function (btn) {
+        btn.addEventListener('click', async function (e) {
+          e.stopPropagation();
+          var fileId = btn.getAttribute('data-file-id');
+          try {
+            var res = await apiPost('setRoomCover', { roomId: state.currentRoomId, coverFileId: fileId });
+            state.currentRoom = res.room;
+            renderRoomDetail();
+            showToast('已更新厅房封面');
+          } catch (err) {
+            showToast(err.message);
           }
         });
-        $('menuLogout').addEventListener('click', function () {
-          $('menuModal').classList.add('hidden');
-          handleAuthInvalidated('已退出登录。');
-        });
+      });
 
-        // 搜索与收藏
-        var searchTimer = null;
-        $('searchInput').addEventListener('input', function () {
-          var v = $('searchInput').value;
-          $('searchClearBtn').classList.toggle('hidden', !v);
-          clearTimeout(searchTimer);
-          searchTimer = setTimeout(function () {
-            state.search = v;
-            renderRooms();
-          }, 120);
-        });
-        $('searchClearBtn').addEventListener('click', function () {
-          $('searchInput').value = '';
-          $('searchClearBtn').classList.add('hidden');
-          state.search = '';
-          renderRooms();
-        });
-        $('favFilterBtn').addEventListener('click', function () {
-          state.onlyFav = !state.onlyFav;
-          $('favFilterBtn').classList.toggle('active', state.onlyFav);
-          renderRooms();
-        });
-
-        // 详情页事件
-        $('detailCloseBtn').addEventListener('click', closeDetailModal);
-        $('detailFavBtn').addEventListener('click', function () {
-          if (state.detailRoom) toggleFav(state.detailRoom.id);
-        });
-        $('detailRefreshBtn').addEventListener('click', function () {
-          if (state.detailRoom) loadRoomMedia(state.detailRoom.id, true);
-        });
-        $('btnCopyIntro').addEventListener('click', copyRoomIntro);
-        $('btnEditFromDetail').addEventListener('click', function () {
-          if (state.detailRoom) openEditModal(state.detailRoom);
-        });
-
-        var scrollTimer = null;
-        $('carouselTrack').addEventListener('scroll', function () {
-          clearTimeout(scrollTimer);
-          scrollTimer = setTimeout(function () {
-            var track = $('carouselTrack');
-            if (!track.clientWidth) return;
-            var idx = Math.round(track.scrollLeft / track.clientWidth);
-            updateCarouselUi(idx);
-          }, 60);
-        });
-        $('carouselPrev').addEventListener('click', function (e) {
+      Array.prototype.forEach.call($('imagesPanel').querySelectorAll('.del-manual-btn'), function (btn) {
+        btn.addEventListener('click', async function (e) {
           e.stopPropagation();
-          scrollToSlide(Math.max(0, state.activeSlideIdx - 1));
-        });
-        $('carouselNext').addEventListener('click', function (e) {
-          e.stopPropagation();
-          scrollToSlide(Math.min(state.detailImages.length - 1, state.activeSlideIdx + 1));
-        });
-
-        // 编辑弹窗事件
-        $('editCloseBtn').addEventListener('click', closeEditModal);
-        $('editCancelBtn').addEventListener('click', closeEditModal);
-        $('editSaveBtn').addEventListener('click', saveRoomFromModal);
-        $('uploadDropZone').addEventListener('click', function () { $('localFileInput').click(); });
-        $('localFileInput').addEventListener('change', function (e) {
-          handleLocalFilesSelected(e.target.files);
-          e.target.value = '';
-        });
-        $('toggleDrivePanelBtn').addEventListener('click', function () {
-          $('drivePanel').classList.toggle('hidden');
-        });
-        $('btnPreviewDrive').addEventListener('click', previewDriveFolder);
-        $('btnUnlinkDrive').addEventListener('click', function () {
-          askConfirm('解除文件夹关联', '确定解除与该 Google Drive 文件夹的关联吗？（不会删除 Drive 上的任何原文件）', '解除关联', false, function () {
-            state.editingDriveFolderId = '';
-            $('fDriveUrl').value = '';
-            $('btnUnlinkDrive').classList.add('hidden');
-            $('toggleDrivePanelLabel').textContent = '连接 Google Drive 文件夹自动同步';
-            $('drivePreviewStatus').innerHTML = '<div class="drive-result-box" style="background:#FAF5E9;border-color:#E5D5B2;color:#7D602F;">已解除关联，点击保存后生效。</div>';
-          });
-        });
-        $('btnDeleteRoomInModal').addEventListener('click', function () {
-          if (state.editingRoom) confirmDeleteRoom(state.editingRoom);
-        });
-
-        // 灯箱事件
-        $('lbCloseBtn').addEventListener('click', closeLightbox);
-        $('lbPrevBtn').addEventListener('click', function () { lbStep(-1); });
-        $('lbNextBtn').addEventListener('click', function () { lbStep(1); });
-        $('lbDownloadBtn').addEventListener('click', downloadCurrentLbImage);
-
-        // PDF 预览器事件
-        $('pdfCloseBtn').addEventListener('click', closePdfViewer);
-        $('pdfTabIframe').addEventListener('click', function () { switchPdfMode('iframe'); });
-        $('pdfTabProxy').addEventListener('click', function () { switchPdfMode('proxy'); });
-        $('pdfZoomIn').addEventListener('click', function () {
-          if (!state.pdfDoc) return;
-          state.pdfScale = Math.min(2.5, Number((state.pdfScale + 0.25).toFixed(2)));
-          $('pdfZoomText').textContent = Math.round(state.pdfScale * 100) + '%';
-          state.pdfRenderToken++;
-          renderAllPdfPages(state.pdfRenderToken);
-        });
-        $('pdfZoomOut').addEventListener('click', function () {
-          if (!state.pdfDoc) return;
-          state.pdfScale = Math.max(0.6, Number((state.pdfScale - 0.25).toFixed(2)));
-          $('pdfZoomText').textContent = Math.round(state.pdfScale * 100) + '%';
-          state.pdfRenderToken++;
-          renderAllPdfPages(state.pdfRenderToken);
-        });
-
-        // 确认弹窗
-        $('confirmCancelBtn').addEventListener('click', function () {
-          $('confirmModal').classList.add('hidden');
-          confirmCallback = null;
-        });
-        $('confirmOkBtn').addEventListener('click', function () {
-          var cb = confirmCallback;
-          confirmCallback = null;
-          $('confirmModal').classList.add('hidden');
-          if (cb) cb();
-        });
-
-        // 键盘快捷（桌面端友好）
-        document.addEventListener('keydown', function (e) {
-          if (!$('lightbox').classList.contains('hidden')) {
-            if (e.key === 'Escape') closeLightbox();
-            if (e.key === 'ArrowLeft') lbStep(-1);
-            if (e.key === 'ArrowRight') lbStep(1);
-          } else if (!$('pdfViewer').classList.contains('hidden')) {
-            if (e.key === 'Escape') closePdfViewer();
+          if (!confirm('确定删除这张手动上传的照片吗？')) return;
+          var fileId = btn.getAttribute('data-file-id');
+          try {
+            var res = await apiPost('deleteRoomManualFile', { roomId: state.currentRoomId, fileId: fileId });
+            state.currentRoom = res.room;
+            await openRoom(state.currentRoomId, false);
+            showToast('已删除手动上传文件');
+          } catch (err) {
+            showToast(err.message);
           }
         });
+      });
+
+      state.images.forEach(function (item, idx) {
+        loadImageInto('img_' + idx, item.i, false);
+      });
+    }
+
+    function renderPdfsPanel() {
+      if (!state.pdfs.length) {
+        $('pdfsPanel').innerHTML = '<div class="empty-state">暂无 PDF 文件。</div>';
+        return;
       }
+      var isAdmin = state.role === 'admin';
+      $('pdfsPanel').innerHTML = state.pdfs.map(function (item) {
+        var canDeleteManual = isAdmin && item.p === '手动上传';
+        return (
+          '<div class="pdf-row">' +
+            '<div style="display:flex; align-items:center; gap:10px; min-width:0;">' +
+              '<span class="pdf-badge">PDF</span>' +
+              '<div style="min-width:0;">' +
+                '<div style="font-size:14px; font-weight:600; word-break:break-all;">' + escapeHtml(item.n) + '</div>' +
+                '<div style="font-size:12px; color:var(--muted);">' + escapeHtml(item.p || '根目录') + (item.s ? ' · ' + formatSize(item.s) : '') + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div style="display:flex; gap:8px;">' +
+              '<button class="btn btn-soft btn-sm open-pdf-btn" data-file-id="' + escapeHtml(item.i) + '" data-name="' + escapeHtml(item.n) + '" type="button">打开预览</button>' +
+              (canDeleteManual ? '<button class="btn btn-danger btn-sm del-pdf-btn" data-file-id="' + escapeHtml(item.i) + '" type="button">删除</button>' : '') +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
 
-      // ================= 启动 =================
-      function init() {
-        applyTitles();
-        loadFavs();
-        bindEvents();
+      Array.prototype.forEach.call($('pdfsPanel').querySelectorAll('.open-pdf-btn'), function (btn) {
+        btn.addEventListener('click', async function () {
+          var fileId = btn.getAttribute('data-file-id');
+          var name = btn.getAttribute('data-name');
+          btn.disabled = true;
+          btn.textContent = '读取中...';
+          try {
+            var data = await apiPost('getFileBase64', { fileId: fileId });
+            var bytes = Uint8Array.from(atob(data.base64), function (c) { return c.charCodeAt(0); });
+            var blob = new Blob([bytes], { type: 'application/pdf' });
+            var url = URL.createObjectURL(blob);
+            window.open(url, '_blank');
+            setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+          } catch (err) {
+            showToast(err.message || '打开 PDF 失败');
+          } finally {
+            btn.disabled = false;
+            btn.textContent = '打开预览';
+          }
+        });
+      });
 
-        if ('serviceWorker' in navigator) {
-          window.addEventListener('load', function () {
-            navigator.serviceWorker.register('./sw.js').catch(function () {});
-          });
-        }
+      Array.prototype.forEach.call($('pdfsPanel').querySelectorAll('.del-pdf-btn'), function (btn) {
+        btn.addEventListener('click', async function () {
+          if (!confirm('确定删除这份手动上传的 PDF 吗？')) return;
+          var fileId = btn.getAttribute('data-file-id');
+          try {
+            await apiPost('deleteRoomManualFile', { roomId: state.currentRoomId, fileId: fileId });
+            await openRoom(state.currentRoomId, false);
+            showToast('已删除手动上传 PDF');
+          } catch (err) {
+            showToast(err.message);
+          }
+        });
+      });
+    }
 
-        if (!API_URL || !/^https:\/\/script\.google\.com\/macros\/s\//.test(API_URL)) {
-          showUnconfigured();
-          return;
-        }
+    async function openLightbox(idx) {
+      if (idx < 0 || idx >= state.images.length) return;
+      state.lightboxIndex = idx;
+      var item = state.images[idx];
+      $('lightbox').classList.remove('hidden');
+      $('lbTitle').textContent = item.n;
+      $('lbMeta').textContent = (idx + 1) + ' / ' + state.images.length + (item.p ? ' · ' + item.p : '');
+      $('lbImg').removeAttribute('src');
+      try {
+        var url = await fetchFileDataUrl(item.i);
+        if (state.lightboxIndex === idx) $('lbImg').src = url;
+      } catch (err) {
+        showToast(err.message || '图片加载失败');
+      }
+    }
 
-        var savedCode = localStorage.getItem(LS_KEYS.PASSCODE) || '';
-        var savedRole = localStorage.getItem(LS_KEYS.ROLE) || '';
-        if (savedCode && (savedRole === 'admin' || savedRole === 'viewer')) {
-          state.passcode = savedCode;
-          state.role = savedRole;
-          enterApp();
-          // 后台静默校验一次口令是否被管理员修改
-          apiPost('login', { passcode: savedCode }).then(function (res) {
-            if (!res.ok) handleAuthInvalidated(res.error);
-            else if (res.role !== state.role) {
-              state.role = res.role;
-              localStorage.setItem(LS_KEYS.ROLE, res.role);
-              enterApp();
-            }
-          }).catch(function () {});
+    function closeLightbox() {
+      state.lightboxIndex = -1;
+      $('lightbox').classList.add('hidden');
+    }
+
+    function openRoomModal(room) {
+      state.editingRoomId = room ? room.id : null;
+      $('roomModalTitle').textContent = room ? '编辑厅房' : '新建厅房';
+      $('roomNameInput').value = room ? (room.name || '') : '';
+      $('roomZoneInput').value = room ? (room.zone || '') : '';
+      $('roomDriveInput').value = room ? (room.driveFolderId || '') : '';
+      $('roomIncludeSubInput').checked = room ? (room.includeSubfolders !== false) : true;
+      $('roomDescInput').value = room ? (room.desc || '') : '';
+      $('roomNoteInput').value = room ? (room.note || '') : '';
+      $('drivePreviewBox').classList.add('hidden');
+      $('roomModalError').classList.add('hidden');
+      $('roomModal').classList.remove('hidden');
+    }
+
+    function closeRoomModal() {
+      $('roomModal').classList.add('hidden');
+    }
+
+    // 事件绑定
+    $('loginBtn').addEventListener('click', function () { doLogin($('passcodeInput').value); });
+    $('passcodeInput').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') doLogin($('passcodeInput').value);
+    });
+    $('logoutBtn').addEventListener('click', function () { logout(); });
+
+    $('refreshListBtn').addEventListener('click', async function () {
+      try {
+        await loadRooms();
+        showToast('清单已刷新');
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    $('searchInput').addEventListener('input', function () {
+      state.search = $('searchInput').value;
+      renderRooms();
+    });
+
+    $('backToListBtn').addEventListener('click', async function () {
+      $('detailView').classList.add('hidden');
+      $('listView').classList.remove('hidden');
+      state.currentRoomId = null;
+      await loadRooms();
+    });
+
+    $('tabImages').addEventListener('click', function () { switchTab('images'); });
+    $('tabPdfs').addEventListener('click', function () { switchTab('pdfs'); });
+
+    $('refreshMediaBtn').addEventListener('click', function () {
+      if (state.currentRoomId) openRoom(state.currentRoomId, true);
+    });
+
+    $('addRoomBtn').addEventListener('click', function () { openRoomModal(null); });
+    $('editRoomBtn').addEventListener('click', function () { openRoomModal(state.currentRoom); });
+    $('closeRoomModalBtn').addEventListener('click', closeRoomModal);
+    $('cancelRoomModalBtn').addEventListener('click', closeRoomModal);
+
+    $('previewDriveBtn').addEventListener('click', async function () {
+      var input = $('roomDriveInput').value.trim();
+      if (!input) {
+        showToast('请先粘贴 Google Drive 文件夹链接');
+        return;
+      }
+      $('previewDriveBtn').disabled = true;
+      $('previewDriveBtn').textContent = '扫描中...';
+      try {
+        var res = await apiPost('previewDriveFolder', {
+          folderInput: input,
+          includeSubfolders: $('roomIncludeSubInput').checked
+        });
+        $('drivePreviewBox').textContent = '文件夹：' + res.folderName + ' · 照片 ' + res.photoCount + ' 张 · PDF ' + res.pdfCount + ' 份' + (res.truncated ? '（已达 250 文件上限）' : '');
+        $('drivePreviewBox').classList.remove('hidden');
+      } catch (err) {
+        $('roomModalError').textContent = err.message;
+        $('roomModalError').classList.remove('hidden');
+      } finally {
+        $('previewDriveBtn').disabled = false;
+        $('previewDriveBtn').textContent = '预览';
+      }
+    });
+
+    $('roomForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      $('roomModalError').classList.add('hidden');
+      $('saveRoomBtn').disabled = true;
+      $('saveRoomBtn').textContent = '保存中...';
+      try {
+        var payloadRoom = {
+          id: state.editingRoomId || '',
+          name: $('roomNameInput').value.trim(),
+          zone: $('roomZoneInput').value.trim(),
+          driveFolderInput: $('roomDriveInput').value.trim(),
+          includeSubfolders: $('roomIncludeSubInput').checked,
+          desc: $('roomDescInput').value.trim(),
+          note: $('roomNoteInput').value.trim()
+        };
+        var res = await apiPost('saveRoom', { room: payloadRoom });
+        closeRoomModal();
+        showToast('厅房已保存');
+        if (state.currentRoomId && state.currentRoomId === res.room.id) {
+          await openRoom(res.room.id, false);
         } else {
-          showAuthScreen('');
+          await loadRooms();
+        }
+      } catch (err) {
+        $('roomModalError').textContent = err.message;
+        $('roomModalError').classList.remove('hidden');
+      } finally {
+        $('saveRoomBtn').disabled = false;
+        $('saveRoomBtn').textContent = '保存厅房';
+      }
+    });
+
+    $('deleteRoomBtn').addEventListener('click', async function () {
+      if (!state.currentRoomId) return;
+      if (!confirm('确定删除该厅房记录吗？（不会删除 Google Drive 里的原始照片或 PDF）')) return;
+      try {
+        await apiPost('deleteRoom', { roomId: state.currentRoomId });
+        showToast('厅房已删除');
+        $('detailView').classList.add('hidden');
+        $('listView').classList.remove('hidden');
+        state.currentRoomId = null;
+        await loadRooms();
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    $('syncAllBtn').addEventListener('click', async function () {
+      $('syncAllBtn').disabled = true;
+      $('syncAllBtn').textContent = '同步中...';
+      try {
+        var res = await apiPost('syncAllRooms', {});
+        state.rooms = res.rooms || state.rooms;
+        renderZones();
+        renderRooms();
+        var msg = '已同步 ' + res.syncedCount + ' 个厅房';
+        if (res.remainingCount > 0) msg += '，剩余 ' + res.remainingCount + ' 个可再点一次继续';
+        if (res.failed && res.failed.length) msg += '（' + res.failed.length + ' 个失败）';
+        showToast(msg, 4000);
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        $('syncAllBtn').disabled = false;
+        $('syncAllBtn').textContent = '同步全部 Drive';
+      }
+    });
+
+    $('uploadFileInput').addEventListener('change', async function () {
+      var files = Array.prototype.slice.call($('uploadFileInput').files || []);
+      $('uploadFileInput').value = '';
+      if (!files.length || !state.currentRoomId) return;
+
+      for (var i = 0; i < files.length; i++) {
+        var f = files[i];
+        showToast('正在上传 ' + (i + 1) + '/' + files.length + '：' + f.name);
+        try {
+          var b64 = await new Promise(function (resolve, reject) {
+            var reader = new FileReader();
+            reader.onload = function () {
+              var out = String(reader.result || '');
+              var comma = out.indexOf(',');
+              resolve(comma >= 0 ? out.slice(comma + 1) : out);
+            };
+            reader.onerror = reject;
+            reader.readAsDataURL(f);
+          });
+          await apiPost('uploadRoomFile', {
+            roomId: state.currentRoomId,
+            fileName: f.name,
+            mimeType: f.type,
+            base64: b64
+          });
+        } catch (err) {
+          showToast(f.name + ' 上传失败：' + err.message, 3500);
         }
       }
+      await openRoom(state.currentRoomId, false);
+      showToast('上传完成');
+    });
 
-      init();
-    })();
+    $('lbCloseBtn').addEventListener('click', closeLightbox);
+    $('lbPrevBtn').addEventListener('click', function () {
+      if (state.lightboxIndex > 0) openLightbox(state.lightboxIndex - 1);
+    });
+    $('lbNextBtn').addEventListener('click', function () {
+      if (state.lightboxIndex < state.images.length - 1) openLightbox(state.lightboxIndex + 1);
+    });
+    $('lbDownloadBtn').addEventListener('click', function () {
+      var item = state.images[state.lightboxIndex];
+      var src = $('lbImg').src;
+      if (!item || !src) return;
+      var a = document.createElement('a');
+      a.href = src;
+      a.download = item.n || 'photo.jpg';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    });
+
+    // 自动恢复会话
+    var savedCode = sessionStorage.getItem('fg_gallery_passcode');
+    if (savedCode) {
+      $('passcodeInput').value = savedCode;
+      doLogin(savedCode);
+    }
   </script>
 </body>
 </html>
