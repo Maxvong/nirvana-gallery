@@ -1,0 +1,9 @@
+{
+  "name": "富贵山庄厅房图库",
+  "short_name": "富贵图库",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#1e293b",
+  "icons": []
+}
