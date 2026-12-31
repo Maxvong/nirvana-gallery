@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nirvana-gallery-shell-v2';
+const CACHE_NAME = 'nirvana-gallery-shell-v3';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -27,36 +27,46 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const req = event.request;
+  // 绝不缓存 POST 接口请求（Apps Script /exec 与口令）
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
-  // 跨域请求（Apps Script / Google Drive / CDN）直接走网络，不拦截
   if (url.origin !== self.location.origin) return;
 
-  // 图标缓存优先
-  if (/\.(png|jpg|jpeg|svg|webp)$/i.test(url.pathname)) {
+  // index.html 与 config.js 优先走网络，确保 GitHub Pages 更新后立刻生效
+  const isDynamicShell =
+    url.pathname.endsWith('/') ||
+    url.pathname.endsWith('/index.html') ||
+    url.pathname.endsWith('/config.js');
+
+  if (isDynamicShell) {
     event.respondWith(
-      caches.match(req).then((cached) => cached || fetch(req).then((res) => {
-        if (res.ok) {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(req, clone));
-        }
-        return res;
-      }))
+      fetch(req)
+        .then((res) => {
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req))
     );
     return;
   }
 
-  // 页面与配置网络优先（确保更新 config.js 或 index.html 后同事自动拿到最新版）
+  // 图标与清单优先走缓存，后台更新
   event.respondWith(
-    fetch(req)
-      .then((res) => {
-        if (res.ok) {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(req, clone));
-        }
-        return res;
-      })
-      .catch(() => caches.match(req).then((cached) => cached || caches.match('./index.html')))
+    caches.match(req).then((cached) => {
+      const network = fetch(req)
+        .then((res) => {
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => cached);
+      return cached || network;
+    })
   );
 });

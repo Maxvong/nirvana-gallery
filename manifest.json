@@ -1,13 +1,13 @@
 {
   "name": "富贵山庄 · 厅房图库",
   "short_name": "厅房图库",
-  "description": "富贵山庄内部厅房实拍照片、设计说明与价格平面图 PDF 资料库",
+  "description": "移动端直览厅房实拍照片、PDF 资料与 WhatsApp 介绍话术的多园区图库应用",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F7F4EE",
-  "theme_color": "#1F1B16",
+  "background_color": "#FAF7F2",
+  "theme_color": "#26221D",
   "lang": "zh-CN",
   "icons": [
     {
